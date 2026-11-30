@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-11-30</div>
+    <div class="sub">Rust 霸榜：AI 编程工具与数据基础设施同台</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">Rust 霸榜：AI 编程工具与数据基础设施同台</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>十个上榜项目中九个使用 Rust，系统级语言热度集中</li><li>AI 编程工具链密集出现，覆盖账号切换、令牌压缩与框架</li><li>pgrust 以 Rust 重写 Postgres，主打分析型查询性能</li><li>本地优先与隐私需求延续，Jan 和轻量数据库客户端获关注</li><li>支付基础设施 Hyperswitch 以模块化和多通道路由入选</li></ul>
+<p class="overview">今日榜单几乎被 Rust 项目包揽，主题集中在 AI 编程工具、数据查询引擎与本地化应用三条线。从 LLM 应用框架 Rig、终端编码代理，到为代理压缩命令输出的 rtk，再到多账号管理与协议中转工具，围绕 AI 开发工作流的配套生态明显升温。数据侧则有 Polars 与 Postgres 兼容的 pgrust 同台，显示用 Rust 重构高性能分析基础设施仍是活跃方向；Jan 与 dbx 则代表离线优先和轻量桌面工具的持续需求。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">69</span><span class="repo-name">putyy/res-downloader</span><a class="repo-link" href="https://github.com/putyy/res-downloader">https://github.com/putyy/res-downloader</a></div><div class="repo-meta">Go ｜ ★ 21,655 ｜ ⑂ 2,649 ｜ 今日 +30</div><div class="repo-desc">跨平台网络资源嗅探下载器</div><p class="repo-sum">基于 Go 与 Wails 构建的跨平台资源下载工具，可在 Windows、macOS 和 Linux 上运行。它通过代理抓包的方式嗅探网页与客户端中的视频、音频、图片、m3u8 和直播流，并支持微信视频号、小程序、抖音、快手、小红书、酷狗音乐、QQ 音乐等常见来源。相比 Fiddler、Charles 等通用抓包工具，它对资源做了筛选和友好展示，降低了普通用户的使用门槛。项目声明仅供学习研究，禁止商业或违法用途，作者也提示近期维护节奏会放缓并欢迎社区参与。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">70</span><span class="repo-name">janhq/jan</span><a class="repo-link" href="https://github.com/janhq/jan">https://github.com/janhq/jan</a></div><div class="repo-meta">Rust ｜ ★ 46,296 ｜ ⑂ 3,296 ｜ 今日 +27</div><div class="repo-desc">本地优先的开源 ChatGPT 替代品</div><p class="repo-sum">Jan 是一个强调隐私与自主控制的开源桌面 AI 客户端，目标是提供 ChatGPT 式的易用体验。用户可以从 HuggingFace 下载并本地运行 Llama、Gemma、Qwen、GPT-oss 等模型，也能接入 OpenAI、Anthropic、Mistral、Groq、MiniMax 等云端服务，并创建自定义助手。应用在本机 localhost:1337 暴露 OpenAI 兼容 API，支持 MCP 以扩展代理能力，覆盖 Windows、macOS 与 Linux。项目基于 Tauri 与 Rust 构建，提供安装包和从源码编译两条路径。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">71</span><span class="repo-name">malisper/pgrust</span><a class="repo-link" href="https://github.com/malisper/pgrust">https://github.com/malisper/pgrust</a></div><div class="repo-meta">Rust ｜ ★ 6,323 ｜ ⑂ 256 ｜ 今日 +98</div><div class="repo-desc">Rust 重写的分析型 Postgres</div><p class="repo-sum">pgrust 是面向快速分析的 Postgres 兼容数据库，使用 Rust 从零重写，目标是成为可直接替换的 Postgres。它与 PostgreSQL 18 在网络协议和 SQL 方言上兼容，现有驱动、ORM、psql 和工具可以继续使用。项目引入名为 Gravity 的向量化、推送式并带 JIT 编译的查询引擎，采用线程化并发模型，并设计了防止单条查询拖垮数据库的调度器和统一内存管理器。官方提供浏览器 WebAssembly 演示、Docker 镜像和自包含发行包，当前版本为 v0.4-beta，采用 AGPL-3.0 许可。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">72</span><span class="repo-name">pola-rs/polars</span><a class="repo-link" href="https://github.com/pola-rs/polars">https://github.com/pola-rs/polars</a></div><div class="repo-meta">Rust ｜ ★ 40,594 ｜ ⑂ 3,279 ｜ 今日 +21</div><div class="repo-desc">高性能 DataFrame 查询引擎</div><p class="repo-sum">Polars 是用 Rust 编写的分析型查询引擎，既提供 DataFrame API，也支持 SQL，两者共享同一优化器和执行引擎。它从底层针对多线程与向量化 SIMD 执行设计，内存不足时可将运算溢写到磁盘，并可选使用 NVIDIA GPU 加速。数据采用 Apache Arrow 列式格式以实现零拷贝互操作，用户还能通过 I/O 与表达式插件扩展能力。项目提供 Python、Rust、Node.js 与 R 绑定，以 MIT 协议开源，适合需要处理较大数据集的工程与数据分析场景。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">73</span><span class="repo-name">t8y2/dbx</span><a class="repo-link" href="https://github.com/t8y2/dbx">https://github.com/t8y2/dbx</a></div><div class="repo-meta">Rust ｜ ★ 31,914 ｜ ⑂ 2,906 ｜ 今日 +64</div><div class="repo-desc">25MB 轻量多数据库客户端</div><p class="repo-sum">dbx 是一款体积约 25 MB 的轻量级跨平台数据库管理工具，号称支持 100 多种数据库，包括 MySQL、PostgreSQL、SQLite、Redis、MongoDB、DuckDB、SQL Server 和达梦等。项目以 Rust 编写，同时提供桌面端、Docker、命令行以及内置 AI 助手和 MCP Server，方便在图形界面、容器或自动化流程中使用。它适合需要统一管理多种异构数据库、又希望避免重型客户端的开发者与运维人员。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">74</span><span class="repo-name">juspay/hyperswitch</span><a class="repo-link" href="https://github.com/juspay/hyperswitch">https://github.com/juspay/hyperswitch</a></div><div class="repo-meta">Rust ｜ ★ 45,942 ｜ ⑂ 6,708 ｜ 今日 +11</div><div class="repo-desc">开源可组合支付基础设施</div><p class="repo-sum">Hyperswitch 是 Juspay 维护的开源支付基础设施，强调模块化与可组合，企业可以只接入所需组件而不必整体替换现有支付栈。它提供智能路由，把交易分配到 Stripe、Adyen、Braintree、Worldpay、Checkout.com 等 120 多家处理商中以提升授权成功率，并覆盖收入恢复、PCI 合规金库、成本可观测、对账和替代支付方式等模块。项目使用 Rust 编写，支持 SaaS 与自托管，提供 Docker 本地部署、AWS、GCP、Azure 的 Helm 部署方式以及免安装的托管沙箱。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">75</span><span class="repo-name">lbjlaq/Antigravity-Manager</span><a class="repo-link" href="https://github.com/lbjlaq/Antigravity-Manager">https://github.com/lbjlaq/Antigravity-Manager</a></div><div class="repo-meta">Rust ｜ ★ 34,583 ｜ ⑂ 3,625 ｜ 今日 +86</div><div class="repo-desc">AI 多账号管理与协议中转台</div><p class="repo-sum">Antigravity Tools 是一款面向开发者和 AI 用户的桌面应用，把多账号管理、协议转换和请求调度组合成本地 AI 中转站。它可将 Google 与 Anthropic 的网页会话转换为标准 API，提供 OpenAI 的 /v1/chat/completions、Anthropic 的 /v1/messages 以及 Gemini 等接口，方便现有应用和 Claude Code 等工具接入。应用支持 OAuth 2.0 授权、批量导入、额度监控、最佳账号推荐和 403 异常识别，并提供稳定版、测试版和无代理的轻量账号切换版。项目基于 Tauri v2 与 React 构建，核心使用 Rust。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">76</span><span class="repo-name">SaladDay/cc-switch-cli</span><a class="repo-link" href="https://github.com/SaladDay/cc-switch-cli">https://github.com/SaladDay/cc-switch-cli</a></div><div class="repo-meta">Rust ｜ ★ 5,617 ｜ ⑂ 470 ｜ 今日 +10</div><div class="repo-desc">多款 AI 编程 CLI 的统一切换器</div><p class="repo-sum">CC-Switch CLI 是 CC-Switch 的命令行分支，用于统一管理 Claude Code、Codex、Gemini、OpenCode、Hermes、OpenClaw 和 Pi 等 AI 编程工具。它既提供全屏 TUI，也提供可脚本化的命令，支持服务商列表与切换、按指定服务商启动、会话查看、用量同步、OAuth 账号管理、MCP 同步和代理状态检查。项目使用 Rust 编写，WebDAV 同步功能与上游项目完全兼容，适合需要在多个模型服务商之间频繁切换的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">77</span><span class="repo-name">0xPlaygrounds/rig</span><a class="repo-link" href="https://github.com/0xPlaygrounds/rig">https://github.com/0xPlaygrounds/rig</a></div><div class="repo-meta">Rust ｜ ★ 9,321 ｜ ⑂ 1,036 ｜ 今日 +9</div><div class="repo-desc">Rust 模块化 LLM 应用框架</div><p class="repo-sum">Rig 是一个用 Rust 构建大模型应用的库，同时附带一个可用 Bevy 插件扩展的终端编码代理。库层面把 20 多家模型提供商和十余种向量存储统一到同一接口，支持带工具的代理、流式输出、类型化钩子，以及补全、嵌入、转录、音频和图像模型，并遵循 OpenTelemetry GenAI 约定。项目按功能拆分为多个 crate，可选用本地模型、本地嵌入、MCP 工具、对话记忆和录制回放等能力，部分组件可编译到浏览器 WASM。Rig 目前处于 1.0 之前，采用 MIT 协议，API 可能随版本变化。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">78</span><span class="repo-name">rtk-ai/rtk</span><a class="repo-link" href="https://github.com/rtk-ai/rtk">https://github.com/rtk-ai/rtk</a></div><div class="repo-meta">Rust ｜ ★ 88,260 ｜ ⑂ 5,682 ｜ 今日 +96</div><div class="repo-desc">为 AI 编程代理压缩命令输出</div><p class="repo-sum">rtk 是一个面向 AI 编程代理的 CLI 代理，目标是在不改工作方式的前提下降低令牌消耗。它会在代理读取前压缩测试、diff、日志和构建等命令输出，覆盖 Git、包管理、测试、Lint、Docker、Kubernetes、云与基础设施等 100 多条命令，单条处理耗时低于 25 毫秒，并提供 rtk gain 统计节省情况。项目为单一 Rust 二进制、无需额外依赖，强调不阻塞命令、不输出更多内容且可随时绕过过滤。除基础压缩外，它还提供可共享的 pipelines 与面向团队的统一管控产品，许可为 Apache-2.0 与 BUSL-1.1。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
