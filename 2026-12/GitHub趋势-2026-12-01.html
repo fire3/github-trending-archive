@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-01</div>
+    <div class="sub">Agent 技能包霸榜，底层开源基础设施同台</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">Agent 技能包霸榜，底层开源基础设施同台</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>10 席中 6 席是 Agent 技能包或插件，技能化浪潮继续</li><li>Python 占 4 席，TypeScript 2 席，C/C++/Shell/HTML 各 1 席</li><li>安全攻防技能包单日新增 1516 star，登上榜首</li><li>从 64M 小模型训练到 OpenVINO 推理部署，AI 工程链路全覆盖</li><li>轻量内容工具走红：品牌化图表与近 30 天跨平台调研</li></ul>
+<p class="overview">今天的榜单几乎被 Agent 生态包场：6 个项目是面向编码 Agent 的技能包或插件，覆盖安全攻防、开发方法论、图表绘制与跨平台调研。语言分布上 Python 占 4 席，TypeScript 2 席，C、C++、Shell、HTML 各 1 席，既有个位数成本训练小模型的教程项目，也有面向 CPU、GPU、NPU 的推理优化工具。另一条共同线索是把软件变成 Agent 可调用的接口，CLI-Anything 与 Cursor 官方插件都在往这个方向铺路，而 NGINX 这类经典基础设施的入榜说明底层工程依然是长期关注点。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">1</span><span class="repo-name">elementalsouls/Claude-BugHunter</span><a class="repo-link" href="https://github.com/elementalsouls/Claude-BugHunter">https://github.com/elementalsouls/Claude-BugHunter</a></div><div class="repo-meta">Python ｜ ★ 30,850 ｜ ⑂ 3,146 ｜ 今日 +1,516</div><div class="repo-desc">红队与漏洞挖掘技能包</div><p class="repo-sum">面向 Claude Code 等 Agent 的技能包，把模型变成有章法的漏洞挖掘与外部红队操作员。它内置 85 个技能、16 个斜杠命令，并从 681 份公开披露报告中提炼出覆盖 24 类漏洞的检测模式，另附企业身份与基础设施攻击矩阵、交战目录脚手架和 Burp MCP 集成。项目以 Python 编写，支持插件市场一键安装或脚本复制安装，知识层可移植到 Claude Code、OpenCode、Codex CLI、Hermes 与 AntiGravity 等多种宿主。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">2</span><span class="repo-name">obra/superpowers</span><a class="repo-link" href="https://github.com/obra/superpowers">https://github.com/obra/superpowers</a></div><div class="repo-meta">Shell ｜ ★ 331,232 ｜ ⑂ 29,543 ｜ 今日 +911</div><div class="repo-desc">编码 Agent 开发方法论</div><p class="repo-sum">一套建立在可组合技能之上的软件开发方法论，让编码 Agent 先弄清需求再动手。它会先把对话梳理成规格并分段确认，再产出连新手都能照做的实施计划，强调真正的红绿 TDD、YAGNI 与 DRY，随后以子 Agent 逐项开发、审查并持续推进。技能由主题自动触发，无需手动点名，且提供覆盖 Claude Code、Codex、Cursor、Gemini CLI、Copilot CLI、OpenCode、Pi、Qwen Code 等大量宿主的安装方式，主体以 Shell 组织。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">3</span><span class="repo-name">HKUDS/CLI-Anything</span><a class="repo-link" href="https://github.com/HKUDS/CLI-Anything">https://github.com/HKUDS/CLI-Anything</a></div><div class="repo-meta">Python ｜ ★ 69,120 ｜ ⑂ 6,476 ｜ 今日 +723</div><div class="repo-desc">让所有软件对 Agent 原生可用</div><p class="repo-sum">项目主张今天的软件服务人类、明天的用户是 Agent，通过为各类软件生成命令行外壳来填补两者之间的鸿沟。它提供 CLI-Hub 注册中心，可用 pip 安装后一条命令浏览和安装社区构建的 CLI，覆盖 CAD、3D、图表、游戏、字幕等场景，并给出 18 个应用演示与 2461 项通过的测试。项目以 Python 实现，采用 Apache 2.0 协议，可配合 Pi、OpenClaw、Cursor、Claude Code 等宿主使用，同时附带技术报告与中英日德多语言文档。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">4</span><span class="repo-name">jingyaogong/minimind</span><a class="repo-link" href="https://github.com/jingyaogong/minimind">https://github.com/jingyaogong/minimind</a></div><div class="repo-meta">Python ｜ ★ 74,052 ｜ ⑂ 9,817 ｜ 今日 +681</div><div class="repo-desc">两小时训出 64M 小模型</div><p class="repo-sum">一个从零训练超小语言模型的开源教程与复现项目，主线模型约 64M，最小版本体积约为 GPT-3 的 1/2700，普通个人显卡即可跑通。README 说明其成本口径是单张 3090 上 SFT 一个 epoch 约 2 小时、租用费约 3 元，并完整开源预训练、SFT、LoRA、DPO、PPO、GRPO、CISPO、Tool Use、Agentic RL、自适应思考与蒸馏等环节，核心算法用 PyTorch 原生实现而不依赖高层封装。项目以 Python 编写，采用 Apache 2.0 协议，兼容 transformers、llama.cpp、vllm、ollama 等生态，并提供 OpenAI 协议服务端与 Streamlit 聊天界面。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">5</span><span class="repo-name">cursor/plugins</span><a class="repo-link" href="https://github.com/cursor/plugins">https://github.com/cursor/plugins</a></div><div class="repo-meta">TypeScript ｜ ★ 20,728 ｜ ⑂ 2,458 ｜ 今日 +247</div><div class="repo-desc">Cursor 官方插件规范与合集</div><p class="repo-sum">Cursor 官方插件仓库，既给出插件规范，也收录面向开发者工具、框架与 SaaS 产品的官方插件。每个插件是仓库根目录下独立目录，自带 .cursor-plugin/plugin.json 清单，内容涵盖教学计划、持续学习记忆更新、团队 CI 与代码审查流程、深度安全审计、PR 评审画布、文档画布、并行云 Agent 编排，以及 Gmail、Google Drive、Salesforce、GitHub、Playwright 等第三方集成。项目以 TypeScript 为主，适合希望在 Cursor 中扩展 Agent 工作流的开发者参考和直接安装。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">6</span><span class="repo-name">firecrawl/firecrawl</span><a class="repo-link" href="https://github.com/firecrawl/firecrawl">https://github.com/firecrawl/firecrawl</a></div><div class="repo-meta">TypeScript ｜ ★ 214,088 ｜ ⑂ 11,400 ｜ 今日 +794</div><div class="repo-desc">给 Agent 的网页知识基建</div><p class="repo-sum">面向 AI Agent 的知识基础设施，让 Agent 能搜索、读取并操作网页，还能通过 Alexandria 调用公司文件、法院记录、论文等数据源。它提供三种用法：本机单二进制的 Firecrawl Local、免运维的云端服务，以及基于 apps/api 的自托管部署；核心能力包括搜索、抓取并输出干净 Markdown 或结构化 JSON、截图、页面交互、自主 Agent 与整站爬取。仓库以 TypeScript 编写并附带多语言 SDK，官方称无密钥也可每月获得 1000 次免费额度。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">7</span><span class="repo-name">nginx/nginx</span><a class="repo-link" href="https://github.com/nginx/nginx">https://github.com/nginx/nginx</a></div><div class="repo-meta">C ｜ ★ 34,084 ｜ ⑂ 8,669 ｜ 今日 +143</div><div class="repo-desc">经典开源 Web 服务器</div><p class="repo-sum">NGINX 开源版的官方仓库，是广泛使用的 Web 服务器、高性能负载均衡器、反向代理、API 网关与内容缓存。它由 master 进程与多个 worker 进程协作运行，通过文本配置中的指令进行编排，功能以静态或动态模块扩展，并提供 stable 与 mainline 两条二进制发布线。项目以 C 编写，采用简化版两条款 BSD 风格许可，README 覆盖安装、负载均衡、限流、缓存、源码编译与调试等入门路径，企业发行版与商业支持由 F5 提供。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">8</span><span class="repo-name">openvinotoolkit/openvino</span><a class="repo-link" href="https://github.com/openvinotoolkit/openvino">https://github.com/openvinotoolkit/openvino</a></div><div class="repo-meta">C++ ｜ ★ 13,388 ｜ ⑂ 4,007 ｜ 今日 +143</div><div class="repo-desc">AI 推理优化与部署工具包</div><p class="repo-sum">英特尔主导的开源工具包，用于优化并部署深度学习模型，覆盖计算机视觉、语音识别、生成式 AI 与自然语言处理等任务。它可直接接收 PyTorch、TensorFlow、ONNX、Keras、PaddlePaddle、JAX 等框架训练的模型，并针对 x86 与 ARM CPU、英特尔集成与独立 GPU、NPU 等设备做推理加速。项目以 C++ 实现并提供 C++、Python、C、NodeJS 接口及 GenAI API，配套 NNCF 量化压缩、OpenVINO Model Server 与 Notebooks 教程，可通过 pip 快速安装。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">9</span><span class="repo-name">cathrynlavery/diagram-design</span><a class="repo-link" href="https://github.com/cathrynlavery/diagram-design">https://github.com/cathrynlavery/diagram-design</a></div><div class="repo-meta">HTML ｜ ★ 76,704 ｜ ⑂ 5,344 ｜ 今日 +683</div><div class="repo-desc">自包含 HTML 图表技能</div><p class="repo-sum">一个把图表画成单文件 HTML 加 SVG 的 Agent 技能，主张不使用阴影、也不走 Mermaid 那套粗糙渲染。它支持 52 种图表类型，用户用自然语言描述架构图、象限图或时序图后，Agent 会选定类型、说明方案并输出一个双击即可打开的 .html 文件。技能还能读取目标站点的主色与字体来匹配品牌，支持从 draw.io、Mermaid、Excalidraw、PlantUML 导入并导出 PNG 或 SVG，可安装到 Cursor、Claude Code、Codex、GitHub Copilot 等遵循 Agent Skills 的宿主，仓库以 HTML 为主。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">10</span><span class="repo-name">mvanhorn/last30days-skill</span><a class="repo-link" href="https://github.com/mvanhorn/last30days-skill">https://github.com/mvanhorn/last30days-skill</a></div><div class="repo-meta">Python ｜ ★ 78,569 ｜ ⑂ 7,100 ｜ 今日 +763</div><div class="repo-desc">跨平台近 30 天情报检索</div><p class="repo-sum">一个由 AI Agent 驱动的检索技能，围绕任意主题并行搜索 Reddit、X、YouTube、Hacker News、Polymarket、GitHub 等平台的近 30 天内容，再按点赞、投票与真金白银的市场赔率打分，由 Agent 裁判综合成一份简报。项目强调零配置起步，Reddit、HN、Polymarket 与 GitHub 开箱可用，运行一次向导即可解锁 X、YouTube、TikTok、arXiv、Techmeme 等来源，也可选用小红书、掘金、V2EX 等中文渠道。技能以 Python 编写，支持 Claude Code 插件市场或 npx skills 安装到 50 多个 Agent Skills 宿主。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
