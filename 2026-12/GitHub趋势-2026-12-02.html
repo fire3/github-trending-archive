@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-02</div>
+    <div class="sub">AI 智能体技能生态霸榜，垂直场景工具齐爆发</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">AI 智能体技能生态霸榜，垂直场景工具齐爆发</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>Agent Skills 正成为跨工具标准，多份榜单项目以插件形式分发能力</li><li>Python 占 7 席、TypeScript 2 席、Shell 1 席，AI 工具链是绝对主线</li><li>垂直落地明显：CI/CD 排障、应用商店合规、长视频剪辑、学术写作</li><li>极简与成熟并存：mini-swe-agent 与 Airflow、MarkItDown 同榜</li><li>本地优先与自带模型受青睐，AutoClip、AFFiNE、OpenSRE 都强调数据自主</li></ul>
+<p class="overview">今天的榜单几乎被“给 AI 编程助手加装备”占据：Google Stitch 技能库、应用商店合规守卫、学术研究流水线和跨工具插件集，都把能力封装成可安装的 skill 或 plugin，说明 Agent Skills 正在形成事实标准。语言分布上 Python 拿下七席，TypeScript 两席，Shell 一席，既有一百行代码的极简 Agent，也有 Airflow、MarkItDown 这类成熟基础设施。垂直方向同样活跃，CI/CD 可靠性、长视频自动剪辑把 AI 落到具体生产流程。整体看，工具层正在收敛为“可复用技能加可审查的人机协作”，而不是单纯追求全自动。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">11</span><span class="repo-name">google-labs-code/stitch-skills</span><a class="repo-link" href="https://github.com/google-labs-code/stitch-skills">https://github.com/google-labs-code/stitch-skills</a></div><div class="repo-meta">TypeScript ｜ ★ 15,448 ｜ ⑂ 1,850 ｜ 今日 +465</div><div class="repo-desc">Google Stitch 设计技能库</div><p class="repo-sum">面向 Google Stitch 的 Agent Skills 与插件合集，遵循 Agent Skills 开放标准，可被 Antigravity、Claude Code、Codex、Cursor、GitHub Copilot、OpenCode 等编程智能体加载。仓库把 16 个技能打包成 stitch-design、stitch-build、stitch-utilities 三个插件，覆盖从设计稿到代码的链路，使用时需要配置 Stitch MCP 服务器与 API Key。项目提供 npx skills、npx plugins 以及各平台手动安装方式，主语言为 TypeScript，适合用 AI 做界面设计与前端落地的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">12</span><span class="repo-name">mjmirza/app-store-compliance</span><a class="repo-link" href="https://github.com/mjmirza/app-store-compliance">https://github.com/mjmirza/app-store-compliance</a></div><div class="repo-meta">Shell ｜ ★ 10,380 ｜ ⑂ 873 ｜ 今日 +571</div><div class="repo-desc">上架前自查商店拒审风险</div><p class="repo-sum">一份开源的应用商店合规手册与提交前守卫，帮助 iOS 与 Android 开发者提前发现 App Store、Google Play 常见的拒审原因。仓库整理了 128 种有据可查的拒审模式及修复方法，覆盖隐私清单与 Data safety 申报，并跟踪 117 个与 EU AI Act、DSA、COPPA、年龄法规相关的合规期限。附带的扫描脚本可在本机检查项目，给出 BLOCKED 或 CLEAR 等结论，同时说明扫描能证明什么、哪些仍需人工确认；它还提供面向 Claude Code、Codex、Cursor 等 AI 编程工具的 skill 与 hook。项目以 Shell 和 bash 实现，适合独立开发者和小团队在提审前跑一遍。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">13</span><span class="repo-name">Tracer-Cloud/opensre</span><a class="repo-link" href="https://github.com/Tracer-Cloud/opensre">https://github.com/Tracer-Cloud/opensre</a></div><div class="repo-meta">Python ｜ ★ 17,451 ｜ ⑂ 2,386 ｜ 今日 +314</div><div class="repo-desc">CI/CD 故障自愈智能体</div><p class="repo-sum">OpenSRE 是面向 CI/CD 可靠性的开源命令行智能体：流水线变红时，它会读取失败日志、提出假设并追踪根因，最后推送一份待人工审核的修复。它区分 CI 环境问题与代码问题，并统计失败率、开发者耗时和 main 分支持续变红的时间；同一套智能体也能接入 EKS、EC2、CloudWatch、Kubernetes、Grafana、Datadog、Slack、GitHub 等排查生产事故。项目用 Python 编写，采用 Apache 2.0 协议，强调自托管和自带模型，目前处于公开 alpha 阶段，可通过安装脚本快速启动。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">14</span><span class="repo-name">toeverything/AFFiNE</span><a class="repo-link" href="https://github.com/toeverything/AFFiNE">https://github.com/toeverything/AFFiNE</a></div><div class="repo-meta">TypeScript ｜ ★ 81,497 ｜ ⑂ 6,121 ｜ 今日 +485</div><div class="repo-desc">文档与白板合一的知识库</div><p class="repo-sum">AFFiNE 是一个开源的一体化工作空间，定位为 Notion 与 Miro 的替代品，把文档、白板和数据库融合在同一块无边界画布上。富文本、便签、网页嵌入、多视图数据库、形状和幻灯片都能作为积木自由摆放，内置 AI 助手可生成报告、幻灯片和思维导图。它坚持本地优先与隐私优先，数据保存在用户磁盘，同时支持 Web 与跨平台客户端的实时协作，也可自行部署和二次开发。项目以 TypeScript 为主，适合需要知识管理、项目规划与创意表达的团队和个人。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">16</span><span class="repo-name">zhouxiaoka/autoclip</span><a class="repo-link" href="https://github.com/zhouxiaoka/autoclip">https://github.com/zhouxiaoka/autoclip</a></div><div class="repo-meta">Python ｜ ★ 20,640 ｜ ⑂ 2,908 ｜ 今日 +799</div><div class="repo-desc">本地优先的开源 AI 剪辑台</div><p class="repo-sum">AutoClip 是本地优先的开源 AI 视频剪辑桌面工具，被视为 OpusClip 的替代方案，能把播客、访谈、课程等长视频自动切成适配抖音、小红书、TikTok、Reels、YouTube Shorts 的短视频，并生成字幕、封面和发布文案。它提供三栏时间线工作台、Hook Studio 前三秒开场设计、AI 风格克隆与 36 套模板，还能把无损工程导出到 CapCut、剪映、Premiere、DaVinci Resolve、Final Cut Pro 和 EDL。支持通过 MCP 被 Claude Code、Cursor 调用，也可用 Ollama 离线运行或自带 API Key，采用 MIT 协议，主语言为 Python。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">17</span><span class="repo-name">Imbad0202/academic-research-skills</span><a class="repo-link" href="https://github.com/Imbad0202/academic-research-skills">https://github.com/Imbad0202/academic-research-skills</a></div><div class="repo-meta">Python ｜ ★ 59,361 ｜ ⑂ 4,514 ｜ 今日 +143</div><div class="repo-desc">Claude Code 学术研究流水线</div><p class="repo-sum">一套面向 Claude Code 的学术研究技能包，把研究、写作、评审、修改到定稿串成完整流水线，可通过插件市场命令直接安装。它强调人机协作而非全自动：每个阶段都会停下来等待作者确认，并设置完整性检查点来防范引用幻觉、方法编造等问题。较新版本为引用加入定位锚点，并提供可选的主张核查流程，用来源比对判断论断是否被真正支持。项目以 Python 为主，提供多语言说明，适合需要规范引用与审稿辅助的研究者、学生和写作者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">18</span><span class="repo-name">wshobson/agents</span><a class="repo-link" href="https://github.com/wshobson/agents">https://github.com/wshobson/agents</a></div><div class="repo-meta">Python ｜ ★ 43,133 ｜ ⑂ 4,577 ｜ 今日 +28</div><div class="repo-desc">跨工具的插件与智能体集市</div><p class="repo-sum">一个跨 AI 编程工具复用的插件、智能体、技能与命令合集，覆盖 Claude Code、OpenAI Codex CLI、Cursor、OpenCode、Antigravity CLI、GitHub Copilot 和 Pi。贡献者只需用 Markdown 按 Claude Code 插件格式写一次，仓库中的适配器会为不同工具生成对应格式，并映射模型别名与工具权限，CI 负责重新生成、校验并用各工具 CLI 实测。目录包含 93 个插件、199 个智能体、185 个技能和 103 条命令，涉及 Python、JavaScript、代码审查、测试、基础设施与安全。免费目录采用 MIT 协议，另有由维护者公司提供的付费 Verified 评测层。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">19</span><span class="repo-name">apache/airflow</span><a class="repo-link" href="https://github.com/apache/airflow">https://github.com/apache/airflow</a></div><div class="repo-meta">Python ｜ ★ 47,799 ｜ ⑂ 18,462 ｜ 今日 +16</div><div class="repo-desc">代码定义工作流的调度平台</div><p class="repo-sum">Apache Airflow 是用代码编写、调度和监控工作流的开源平台，把流水线定义为 DAG 后即可获得可维护、可版本化、可测试和可协作的能力。调度器按依赖关系在工作者集群上执行任务，配套的命令行工具便于对 DAG 做复杂操作，Web 界面则用于可视化生产流水线、监控进度和排查问题。它适合结构相对稳定、变化缓慢的批处理与数据编排场景，采用 Apache 2.0 协议，以 Python 开发，拥有成熟的社区与生态，可自行部署。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">20</span><span class="repo-name">microsoft/markitdown</span><a class="repo-link" href="https://github.com/microsoft/markitdown">https://github.com/microsoft/markitdown</a></div><div class="repo-meta">Python ｜ ★ 199,388 ｜ ⑂ 15,168 ｜ 今日 +184</div><div class="repo-desc">把各类文件转成 Markdown</div><p class="repo-sum">微软开源的轻量 Python 工具，把 PDF、Word、PowerPoint、Excel、图片、音频、HTML、CSV、JSON、XML、ZIP、EPub 以及 YouTube 链接等转换为 Markdown，供大模型和文本分析流水线使用。它注重保留标题、列表、表格、链接等文档结构，输出强调便于机器消费而非高保真排版。支持按格式安装可选依赖、通过插件扩展能力，例如 OCR 插件和 Azure 文档智能、Content Understanding 集成；要求 Python 3.10 至 3.14，可作命令行工具或库调用。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">21</span><span class="repo-name">SWE-agent/mini-swe-agent</span><a class="repo-link" href="https://github.com/SWE-agent/mini-swe-agent">https://github.com/SWE-agent/mini-swe-agent</a></div><div class="repo-meta">Python ｜ ★ 10,249 ｜ ⑂ 1,390 ｜ 今日 +23</div><div class="repo-desc">约百行代码的极简编程智能体</div><p class="repo-sum">mini-swe-agent 是 SWE-bench 与 SWE-agent 团队打造的极简软件工程智能体，核心智能体类约 100 行 Python，却在 SWE-bench verified 上得分超过 74%。它除 bash 外不提供任何专用工具，历史完全线性，每一步动作通过 subprocess.run 独立执行，因而易于调试、微调和大规模沙箱并行。支持本地、Docker/Podman、Singularity 等运行环境，并通过 litellm、OpenRouter 等接入各类模型；既可当命令行工具解决 GitHub issue，也能作为 Python 库嵌入，适合研究者与需要透明可控 Agent 的开发者。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
