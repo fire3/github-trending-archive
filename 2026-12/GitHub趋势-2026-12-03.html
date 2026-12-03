@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-03</div>
+    <div class="sub">AI 智能体工具链霸榜：编码编排、手机操控与本地生成同台</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">AI 智能体工具链霸榜：编码编排、手机操控与本地生成同台</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>10 个上榜项目清一色 Python，AI 与智能体基础设施占据主流</li><li>智能体工具层集中爆发：多 CLI 编排、工具市场、手机操控同台</li><li>本地生成持续下沉：8GB 显存跑视频，消费级显卡改造模型</li><li>国产算力适配受关注，vLLM 昇腾插件进入榜单</li><li>Spec Kit 以 153600 星领跑，规范驱动开发成为共识</li></ul>
+<p class="overview">今日榜单被 AI 基础设施与智能体工具包揽，10 个项目全部使用 Python。上游有 torchtitan 的大模型训练栈与 vLLM 昇腾插件，中间层是 CLI 编排、工具市场和规范驱动开发，终端则延伸到手机操控、视频生成和达芬奇剪辑。趋势上看，智能体正从对话走向调用真实工具与设备，同时本地化、低显存部署成为明显方向。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">15</span><span class="repo-name">XiaoYouChR/Ghost-Downloader-3</span><a class="repo-link" href="https://github.com/XiaoYouChR/Ghost-Downloader-3">https://github.com/XiaoYouChR/Ghost-Downloader-3</a></div><div class="repo-meta">Python ｜ ★ 23,955 ｜ ⑂ 1,687 ｜ 今日 +771</div><div class="repo-desc">全协议跨平台下载器</div><p class="repo-sum">Ghost-Downloader-3 是一款基于 Python 与 Qt 的跨平台下载工具，覆盖 HTTP、BT/磁力、FTP、M3U8、MPEG-DASH、eD2k 等协议，并支持 YouTube、Bilibili、GitHub、HuggingFace 等站点资源。它通过智能分块、带宽自适应和真实浏览器 TLS 指纹应对弱网与反爬，浏览器扩展可嗅探页面媒体并接力到桌面端。项目提供 Windows、macOS、Linux、Android 客户端，兼容 aria2 RPC，并带有 Feature Packs 插件生态。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">22</span><span class="repo-name">pytorch/torchtitan</span><a class="repo-link" href="https://github.com/pytorch/torchtitan">https://github.com/pytorch/torchtitan</a></div><div class="repo-meta">Python ｜ ★ 6,046 ｜ ⑂ 1,122 ｜ 今日 +15</div><div class="repo-desc">PyTorch 原生大模型训练平台</div><p class="repo-sum">torchtitan 是 PyTorch 官方推出的大规模生成式模型预训练与后训练平台，用一套可读代码贯通预训练、监督微调与强化学习。它通过 DeviceMesh 与 DTensor 组合 FSDP2、张量并行、流水线并行、上下文并行和专家并行，支持 Llama、Qwen、DeepSeek、Kimi、gpt-oss、FLUX 等模型及低精度训练。每次训练都是可复制修改的 Python recipe，适合研究人员与需要自定义并行策略的团队。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">23</span><span class="repo-name">awslabs/cli-agent-orchestrator</span><a class="repo-link" href="https://github.com/awslabs/cli-agent-orchestrator">https://github.com/awslabs/cli-agent-orchestrator</a></div><div class="repo-meta">Python ｜ ★ 1,844 ｜ ⑂ 369 ｜ 今日 +28</div><div class="repo-desc">多 AI 编码 CLI 协同编排</div><p class="repo-sum">CLI Agent Orchestrator 是 AWS Labs 开源的本地多智能体编排工具，让一个 supervisor 把任务分派给运行在独立 tmux 会话中的 Claude Code、Kiro、Codex 等编码 CLI。各 agent 仍是完整 CLI 进程，保留原生认证与能力，同时提供 Web UI、MCP 控制面、技能与持久记忆等协作设施。项目基于 Python 3.11+、tmux 与 uv，可通过 PyPI 或源码安装，面向需要并行管理多个编码智能体的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">24</span><span class="repo-name">vllm-project/vllm-ascend</span><a class="repo-link" href="https://github.com/vllm-project/vllm-ascend">https://github.com/vllm-project/vllm-ascend</a></div><div class="repo-meta">Python ｜ ★ 3,200 ｜ ⑂ 2,922 ｜ 今日 +11</div><div class="repo-desc">vLLM 的昇腾 NPU 硬件插件</div><p class="repo-sum">vLLM Ascend 是 vLLM 社区维护的华为昇腾 NPU 硬件插件，按照硬件可插拔 RFC 将昇腾后端与 vLLM 解耦。借助该插件，Transformer、MoE、Embedding 与多模态大模型可以在昇腾 NPU 上运行，官方提供支持矩阵、文档与 DeepWiki 技术资料。项目面向在 Atlas 800I、300I 等昇腾硬件上部署推理服务的工程师，运行环境为 Linux、Python 3.12 与 CANN。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">25</span><span class="repo-name">FlashML-org/FreeVideo</span><a class="repo-link" href="https://github.com/FlashML-org/FreeVideo">https://github.com/FlashML-org/FreeVideo</a></div><div class="repo-meta">Python ｜ ★ 5,753 ｜ ⑂ 807 ｜ 今日 +78</div><div class="repo-desc">8GB 显存本地生成视频</div><p class="repo-sum">FreeVideo 是面向消费级显卡的 MiniMax H3 本地推理引擎，基于 OpenVDN 的 8 步 VDN-H3 模型与 Video DeltaNet 混合注意力。它协调显存、内存与磁盘，通过权重流式加载、异步预取和分块计算，把视频生成门槛降到 8GB 显存与 16GB 内存，并按显卡选择 int8 或 FP8 精度。项目以 ComfyUI 插件形式运行，提供 Windows、macOS、Linux 一键启动器，支持文本、首尾帧及图像、视频、音频参考输入和社区 LoRA。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">26</span><span class="repo-name">superdesigndev/treg</span><a class="repo-link" href="https://github.com/superdesigndev/treg">https://github.com/superdesigndev/treg</a></div><div class="repo-meta">Python ｜ ★ 10,159 ｜ ⑂ 1,068 ｜ 今日 +58</div><div class="repo-desc">智能体工具的统一调用市场</div><p class="repo-sum">treg 自称面向智能体工具的 OpenRouter，把 SEO、社交趋势、企业与人物数据、广告、抓取、图像视频生成等数千个第三方接口聚合成一个目录。用户只需一个 base URL 和一个 token，就能按任务搜索工具并按次付费调用，无需逐个注册供应商；团队自有的密钥、CLI 与 SKILL.md 也可注册共享，凭据由服务端注入。项目由 Superdesign 团队打造并支持自托管，提供 CLI、Claude Code 插件与 MCP 接入，适合让编码智能体直接获得外部数据与执行能力。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">27</span><span class="repo-name">p-e-w/heretic</span><a class="repo-link" href="https://github.com/p-e-w/heretic">https://github.com/p-e-w/heretic</a></div><div class="repo-meta">Python ｜ ★ 45,178 ｜ ⑂ 8,218 ｜ 今日 +497</div><div class="repo-desc">免训练改造大模型行为</div><p class="repo-sum">Heretic 是一套无需重新训练的语言模型行为改造工具，通过对比示例提示与打分器，用数学方法对模型进行定向引导。默认配置用于抑制拒答，也提供减少废话、降低谄媚、调整情绪倾向和缩短回答等预设，并支持自定义 scorer 与 modifier 插件。它兼容多数稠密模型、部分多模态与 MoE 架构，可用 bitsandbytes 做 4-bit 量化，在单张消费级显卡上于数十分钟内完成处理。需要注意仓库 README 已标注该项目归档。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">28</span><span class="repo-name">samuelgursky/davinci-resolve-mcp</span><a class="repo-link" href="https://github.com/samuelgursky/davinci-resolve-mcp">https://github.com/samuelgursky/davinci-resolve-mcp</a></div><div class="repo-meta">Python ｜ ★ 4,568 ｜ ⑂ 517 ｜ 今日 +17</div><div class="repo-desc">用 AI 控制达芬奇剪辑</div><p class="repo-sum">davinci-resolve-mcp 是连接 DaVinci Resolve Studio 的 MCP 服务器，基于官方脚本 API 让 AI 助手执行剪辑、媒体池整理、渲染设置、审片标记、调色、Fusion 与 Fairlight 等操作。项目提供带防护的工作流辅助函数、本地浏览器控制面板和源素材安全分析，安装器可自动配置 Claude Desktop、Cursor、VS Code、Codex 等多种客户端。它支持 npm 一键安装与源码安装，并针对免费版提供运行在 Resolve 内部的应用内桥接方案。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">29</span><span class="repo-name">github/spec-kit</span><a class="repo-link" href="https://github.com/github/spec-kit">https://github.com/github/spec-kit</a></div><div class="repo-meta">Python ｜ ★ 153,600 ｜ ⑂ 13,802 ｜ 今日 +206</div><div class="repo-desc">规范驱动的 AI 开发工具箱</div><p class="repo-sum">Spec Kit 是 GitHub 开源的工具箱，为 AI 编码智能体提供结构化流程、可复用模板与可追踪的产出。它内置规范驱动开发流程，并以扩展形式提供缺陷修复与想法评估，配合 preset、workflow、bundle 和目录机制，可替换或组合出团队自己的开发方法。用户通过 specify CLI 初始化项目并接入 Copilot、Claude Code 等编码智能体，适合希望把需求、计划与实现串成可审计流程的团队。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">30</span><span class="repo-name">phone-harness/phone-harness</span><a class="repo-link" href="https://github.com/phone-harness/phone-harness">https://github.com/phone-harness/phone-harness</a></div><div class="repo-meta">Python ｜ ★ 6,675 ｜ ⑂ 703 ｜ 今日 +63</div><div class="repo-desc">让智能体直接操控真机</div><p class="repo-sum">phone-harness 让 Claude Code、Codex 等智能体直接操作真实手机，可滚动、点击、输入并读取屏幕内容，无需越狱、Xcode，也无需在手机上安装应用。iPhone 通过 macOS 的 iPhone Mirroring 接入，Android 通过 adb 连接，另可使用云端 Android 或 iPhone；项目提供 CLI、技能注册与 MCP 服务。它面向想把移动端操作纳入自动化流程的开发者，并附带 doctor 自检命令帮助排查连接环境。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
