@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-05</div>
+    <div class="sub">本地模型与 AI 编码工具主导榜单，安全与生成式 UI 升温</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">本地模型与 AI 编码工具主导榜单，安全与生成式 UI 升温</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>本地推理四路并进：Mac 服务、桌面应用、消费级硬件与 C/C++ 引擎同榜</li><li>AI 编码 Agent 向上延伸：技能库、多供应商路由、设计稿对接各占一席</li><li>C++ 与 Python 合计过半，TypeScript 守住平台层与前端生成层</li><li>llama.cpp、bitcoin 等老牌项目与新面孔同台，榜单新旧交替明显</li><li>密钥治理与生成式 UI 标准，成为基础设施方向的两个新热点</li></ul>
+<p class="overview">今天的榜单主线是“把模型放到本地、把 Agent 接进工作流”：omlx、unsloth、Strata、llama.cpp 分别从 Mac 菜单栏、桌面应用、消费级硬件和一键安装切入本地推理，free-claude-code 与 mattpocock/skills 则在 Agent 路由和工程技能上做文章。语言分布上 Python 占四席、C++ 三席，TypeScript 两席，Shell 一席，说明性能底座与快速迭代的工具链同样受关注。此外 Infisical 代表的密钥与证书治理、OpenUI 代表的生成式 UI 标准，以及 Figma 官方 MCP 指南，共同指向 AI 应用落地时的安全与界面基础设施。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">1</span><span class="repo-name">Infisical/infisical</span><a class="repo-link" href="https://github.com/Infisical/infisical">https://github.com/Infisical/infisical</a></div><div class="repo-meta">TypeScript ｜ ★ 31,567 ｜ ⑂ 2,630 ｜ 今日 +66</div><div class="repo-desc">开源密钥与证书安全平台</div><p class="repo-sum">开源安全基础设施平台，把密钥、证书、加密密钥、特权访问和 AI Agent 访问统一到一个平台管理。提供密钥版本与回滚、定时轮换、动态密钥、泄露扫描与蜜罐令牌，并覆盖私有/外部 CA、证书签发续期吊销与代码签名，以及不落地密钥的 KMS 能力。TypeScript 编写，可自托管或使用云版，面向需要统一凭据治理的开发与安全团队。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">2</span><span class="repo-name">jundot/omlx</span><a class="repo-link" href="https://github.com/jundot/omlx">https://github.com/jundot/omlx</a></div><div class="repo-meta">Python ｜ ★ 24,301 ｜ ⑂ 2,287 ｜ 今日 +75</div><div class="repo-desc">Mac 上的菜单栏 LLM 推理服务</div><p class="repo-sum">专为 Apple Silicon 优化的 LLM 推理服务器，核心是连续批处理与内存加 SSD 的分层 KV 缓存，让多轮上下文可以跨请求复用。除文本模型外还支持视觉语言、OCR、嵌入与重排模型，对外提供 OpenAI 兼容接口和内置聊天界面，并可从菜单栏或 Web 管理台管理模型。可通过 DMG、Homebrew 或源码安装，要求 macOS 15 与 Python 3.11 至 3.13，另有实验性的多台 Mac 分布式推理。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">3</span><span class="repo-name">unslothai/unsloth</span><a class="repo-link" href="https://github.com/unslothai/unsloth">https://github.com/unslothai/unsloth</a></div><div class="repo-meta">Python ｜ ★ 80,947 ｜ ⑂ 7,583 ｜ 今日 +175</div><div class="repo-desc">本地运行与微调大模型的桌面应用</div><p class="repo-sum">自称首个可以运行并训练模型的桌面应用，覆盖 LLM、MLX、GGUF、扩散、嵌入、决策与音频模型，支持 Windows、Linux、WSL 和 macOS，兼容 NVIDIA、AMD、Intel GPU、CPU 与 Vulkan 后端。训练侧提供 LoRA、QLoRA、全参微调、预训练、强化学习、GRPO、DPO 与 FP8，宣称速度快 2 倍、显存省 70% 且不掉精度。还内置搜索与 RAG、沙箱和 OpenAI 兼容 API，并能用一条命令把 Claude Code、Codex 等 Agent 接到本地模型。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">4</span><span class="repo-name">mattpocock/skills</span><a class="repo-link" href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></div><div class="repo-meta">Shell ｜ ★ 339,963 ｜ ⑂ 28,790 ｜ 今日 +694</div><div class="repo-desc">面向真实工程的 Agent 技能集</div><p class="repo-sum">作者日常使用的 AI Agent 技能集合，主张小而可组合、便于改造，并且不绑定具体模型，用来纠正编码 Agent 的常见失败模式。grill-me 与 grill-with-docs 让 Agent 先追问需求、建立项目共享术语并记录决策，tdd 与 diagnosing-bugs 则把红绿重构和分阶段调试变成固定流程。仓库以 Shell 组织，提供 Claude Code、Codex、Copilot、Gemini CLI 及通用安装脚本，适合想把 Agent 用出工程纪律的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">5</span><span class="repo-name">bitcoin/bitcoin</span><a class="repo-link" href="https://github.com/bitcoin/bitcoin">https://github.com/bitcoin/bitcoin</a></div><div class="repo-meta">C++ ｜ ★ 91,159 ｜ ⑂ 39,582 ｜ 今日 +49</div><div class="repo-desc">比特币全节点与钱包实现</div><p class="repo-sum">Bitcoin Core 的集成与暂存仓库，节点会连接比特币点对点网络，下载并完整验证区块和交易，同时可选构建钱包与图形界面。项目采用 MIT 协议，master 分支持续构建与测试但不保证完全稳定，正式版本从发布分支打标签。代码以 C++ 为主，测试包含 C++ 单元测试与 Python 功能测试，开发流程以代码审查和测试为瓶颈，是比特币网络的核心参考实现。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">6</span><span class="repo-name">Niko1221/Strata</span><a class="repo-link" href="https://github.com/Niko1221/Strata">https://github.com/Niko1221/Strata</a></div><div class="repo-meta">C++ ｜ ★ 51,394 ｜ ⑂ 5,891 ｜ 今日 +787</div><div class="repo-desc">消费级硬件一键跑大模型</div><p class="repo-sum">让大模型跑在普通电脑上的本地推理应用，为 Windows、Linux 和 macOS 各提供一个安装包，首次启动会自动下载匹配显卡的引擎，也可以在终端用 strata launch 启动。硬件覆盖 NVIDIA RTX 20 至 50 系、AMD Radeon 与 Strix Halo、Intel Arc、Apple Silicon 以及 DGX Spark，并提供面向不同显存与内存的模型量化包。通过 OpenAI 与 Anthropic 兼容接口，可接入 Claude Code、Codex CLI、OpenCode、Hermes 等编码工具，项目以 C++ 编写并采用 MIT 协议。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">7</span><span class="repo-name">ggml-org/llama.cpp</span><a class="repo-link" href="https://github.com/ggml-org/llama.cpp">https://github.com/ggml-org/llama.cpp</a></div><div class="repo-meta">C++ ｜ ★ 137,377 ｜ ⑂ 26,562 ｜ 今日 +169</div><div class="repo-desc">C/C++ 高性能本地推理引擎</div><p class="repo-sum">基于 ggml 的 LLM 与多模态模型推理项目，目标是以最少的配置在从本地设备到云端的广泛硬件上取得领先性能。提供 llama cli 做命令行推理、llama serve 启动 OpenAI 兼容的 API 服务，支持直接从 Hugging Face 拉取模型，并可经安装脚本、Docker、预编译二进制或源码构建部署。文档覆盖多 GPU、Android、TTS、GBNF 语法与 Docker 等场景，C++ 实现，是大量本地推理工具的共同底座。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">9</span><span class="repo-name">thesysdev/openui</span><a class="repo-link" href="https://github.com/thesysdev/openui">https://github.com/thesysdev/openui</a></div><div class="repo-meta">TypeScript ｜ ★ 17,634 ｜ ⑂ 1,250 ｜ 今日 +231</div><div class="repo-desc">流式生成式 UI 开放标准</div><p class="repo-sum">框架无关的生成式 UI 全栈方案，核心是面向模型输出的紧凑流式语言 OpenUI Lang，官方称其比 JSON 少用最多 67% 的 token。开发者定义组件库并由其生成系统提示，模型流式返回结构化 UI，渲染器在 React、Vue、Svelte、Angular 中随 token 逐步呈现，另带图表、表单、表格等内置组件与现成聊天界面。TypeScript 编写，MIT 协议，提供 npx 脚手架和 Playground 快速体验。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">10</span><span class="repo-name">Alishahryar1/free-claude-code</span><a class="repo-link" href="https://github.com/Alishahryar1/free-claude-code">https://github.com/Alishahryar1/free-claude-code</a></div><div class="repo-meta">Python ｜ ★ 76,842 ｜ ⑂ 11,965 ｜ 今日 +388</div><div class="repo-desc">编码 Agent 接入任意模型供应商</div><p class="repo-sum">本地代理层，可把 Claude Code、Codex、Pi、OpenCode、Cline、Aider 等 12 种编码 Agent 路由到 61 家免费、付费、订阅或本地模型供应商，宣称每月可提供 13 亿以上免费 token。它保留原生流式输出、工具调用与交错思考，并对外提供 Anthropic Messages、OpenAI Chat Completions、OpenAI Responses 与 Gemini 四类 API。还包含自动重试、限速、并发控制、模型与多密钥回退等可靠性机制，可通过终端、桌面端、IDE、Discord、Telegram 或浏览器使用，Python 实现。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">11</span><span class="repo-name">figma/mcp-server-guide</span><a class="repo-link" href="https://github.com/figma/mcp-server-guide">https://github.com/figma/mcp-server-guide</a></div><div class="repo-meta">Python ｜ ★ 2,280 ｜ ⑂ 230 ｜ 今日 +7</div><div class="repo-desc">Figma MCP 接入与使用指南</div><p class="repo-sum">Figma 官方整理的 MCP 服务器使用指南，目标是让 AI Agent 获取设计上下文，并基于 Figma 设计文件生成代码。文档给出 VS Code、Cursor、Claude Code 等客户端的接入配置，并介绍选区转代码、提取变量与组件、用 Code Connect 复用真实组件、写入画布以及生成占位图等能力。内容还说明了读取类工具的速率限制与不同席位的调用额度，相关技能目前处于 Beta 阶段。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
