@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-10</div>
+    <div class="sub">Agent 技能库与本地 AI 工具扎堆上榜，Rust UI 框架热度飙升</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">Agent 技能库与本地 AI 工具扎堆上榜，Rust UI 框架热度飙升</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>十个项目中九个围绕 AI 智能体，技能包（skills）正成为新的能力分发形态</li><li>Python 占七席，TypeScript 两席，Rust 仅 GPUI 一项但单日新增星标最高</li><li>本地优先成为共同卖点：voicebox、graphify 均强调数据与模型不出本机</li><li>大厂同日入场：Salesforce、Google、MiniMax 分别带来官方技能库与智能体工具</li><li>从编码、语音到手机测试与游戏开发，智能体开始深入具体垂直工作流</li></ul>
+<p class="overview">今天的榜单几乎被 AI 智能体生态包场：既有 Salesforce、Google、MiniMax 这类厂商官方出品的技能库与运行时，也有 awesome-llm-apps 这样的模板合集，说明围绕 Agent 的&quot;技能 + 工具 + 场景&quot;正在快速成型。语言分布上 Python 依旧统治（七席），TypeScript 占据两个应用型项目，Rust 只有 Zed 的 GPUI 一项，却拿下当日最高的新增星标。值得注意的是本地优先与低 token 成本两条路线同时被强调，前者对应隐私诉求，后者对应真实的调用开销。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">4</span><span class="repo-name">forcedotcom/sf-skills</span><a class="repo-link" href="https://github.com/forcedotcom/sf-skills">https://github.com/forcedotcom/sf-skills</a></div><div class="repo-meta">Python ｜ ★ 1,226 ｜ ⑂ 422 ｜ 今日 +4</div><div class="repo-desc">Salesforce 官方技能库</div><p class="repo-sum">Salesforce 官方维护的 Agent 技能、插件与示例应用集合，覆盖 Agentforce 智能体、Lightning 应用、Flow、Apex、SOQL、LWC、对象字段与权限集等平台开发场景。技能为 Agentforce Vibes 做了优化，同时遵循开放的 Agent Skills 规范，可用于 Claude Code、Codex、Cursor、OpenCode 等任意支持 skills 的工具，独立技能通过 npx skills add 一条命令安装。插件还会额外打包 agents、hooks、命令与 MCP 服务，官方演示了从自然语言需求到应用部署的完整终端流程。仓库以 Python 脚本为主，面向 Salesforce 开发者与企业团队，并明确提示 API 仍在快速演进。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">5</span><span class="repo-name">NousResearch/hermes-agent</span><a class="repo-link" href="https://github.com/NousResearch/hermes-agent">https://github.com/NousResearch/hermes-agent</a></div><div class="repo-meta">Python ｜ ★ 269,837 ｜ ⑂ 61,617 ｜ 今日 +376</div><div class="repo-desc">会自我进化的开源智能体</div><p class="repo-sum">Nous Research 打造的自改进 AI 智能体，核心是内置的学习闭环：完成复杂任务后自主生成技能、在使用中持续改进技能，并用 FTS5 检索加 LLM 摘要回顾历史会话，跨会话逐步建立对用户的模型。它提供完整的终端 TUI，可通过单一网关接入 Telegram、Discord、Slack、WhatsApp、Signal，支持语音备忘转写、cron 定时自动化与隔离子智能体并行，还能用 Python 脚本通过 RPC 调用工具。运行环境可选本地、Docker、SSH、Modal、Daytona、Vercel Sandbox 等后端，模型可自由切换 Nous Portal、OpenRouter、OpenAI 或自有端点。Python 实现，MIT 协议，另有批量轨迹生成能力供研究使用。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">8</span><span class="repo-name">zed-industries/gpui</span><a class="repo-link" href="https://github.com/zed-industries/gpui">https://github.com/zed-industries/gpui</a></div><div class="repo-meta">Rust ｜ ★ 3,947 ｜ ⑂ 93 ｜ 今日 +918</div><div class="repo-desc">Rust 高性能 GPU UI 框架</div><p class="repo-sum">由 Zed 编辑器团队开源的 Rust GPU 加速 UI 框架，同时融合即时模式与保留模式，原生运行于 macOS、Windows、Linux，并可通过 WebAssembly 跑在浏览器中，iOS 支持仍属实验性。它直接用 Metal、DirectX 11、wgpu 等平台图形接口绘制，目标 120fps；布局采用 Flexbox，间距、颜色、边框与悬停状态用读起来像 Tailwind 的 Rust 方法链表达，视图像 React 一样由状态构建但没有虚拟 DOM 和 hooks，改完结构体调用 cx.notify() 即重绘。Zed 与 Delta 已在生产环境使用，采用 Apache-2.0 协议，目前处于 1.0 之前，API 可能随版本发生破坏性变化。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">9</span><span class="repo-name">koala73/worldmonitor</span><a class="repo-link" href="https://github.com/koala73/worldmonitor">https://github.com/koala73/worldmonitor</a></div><div class="repo-meta">TypeScript ｜ ★ 91,944 ｜ ⑂ 14,406 ｜ 今日 +104</div><div class="repo-desc">实时全球地缘情报面板</div><p class="repo-sum">开源的实时全球情报仪表盘，把 AI 新闻聚合、地缘政治监控、冲突与军事动态、航运咽喉、金融市场和基础设施追踪汇入统一的态势感知界面。除主站外还提供科技、金融、大宗商品、能源等站点变体，以及 Tauri 桌面端、npx 终端仪表盘、命令行客户端、五种语言的 SDK 和 MCP 服务。功能上包含 3D 地球与 deck.gl 平面地图双引擎、跨信号关联分析、覆盖 31 个一级国家的国家不稳定指数，并可用 Ollama 本地推理而无需 API key。项目以 TypeScript 编写，提供 Docker 一键自托管脚本与多语言界面。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">10</span><span class="repo-name">MiniMax-AI/minimax-code</span><a class="repo-link" href="https://github.com/MiniMax-AI/minimax-code">https://github.com/MiniMax-AI/minimax-code</a></div><div class="repo-meta">TypeScript ｜ ★ 2,778 ｜ ⑂ 348 ｜ 今日 +200</div><div class="repo-desc">省 token 的开源编码智能体</div><p class="repo-sum">MiniMax 开源的智能体编码工具与本地运行时，包含交互式终端 TUI、无头 CLI、TypeScript 与 Python SDK、ACP 编辑器服务，以及预览版的多工作线协调器 Bunny。其核心是默认开启的程序化工具调用：模型在 QuickJS WebAssembly 沙箱里写脚本批量执行 read、grep、glob、web_fetch 等操作并在本地过滤结果，配合上下文自动压缩与提示缓存复用压缩轨迹，官方技术报告称在质量持平 Claude Code 的前提下少用 57% 的 token。它还支持子智能体与长时后台任务、计划与评审模式、远程 MCP OAuth 与按需工具发现、插件和 OS 沙箱，可通过 MiniMax 账号或自带密钥接入 OpenAI、Anthropic、Gemini 协议，采用 MIT 协议。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">13</span><span class="repo-name">jamiepine/voicebox</span><a class="repo-link" href="https://github.com/jamiepine/voicebox">https://github.com/jamiepine/voicebox</a></div><div class="repo-meta">Python ｜ ★ 62,462 ｜ ⑂ 7,946 ｜ 今日 +276</div><div class="repo-desc">本地运行的 AI 语音工作室</div><p class="repo-sum">本地优先的开源 AI 语音工作室，把语音克隆、语音合成与全局听写整合进一个应用，定位为 ElevenLabs 与 WisprFlow 的开源合体替代。内置 9 个 TTS 引擎，支持 23 种语言、零样本克隆与 50 多个预设音色，还能用自然语言描述生成音色，并提供情感标签、音高混响等后期效果、长文本自动分块与有声书导出。输入侧有全局听写热键与基于 Whisper 的语音识别，输出侧可通过内置 MCP 服务让 Claude Code、Cursor 等智能体用你克隆的声音说话，兼容 OpenAI 的 /v1/audio/speech 接口。基于 Tauri（Rust）构建而非 Electron，提供 macOS、Windows、Linux 与 Docker 版本，模型和数据都留在本机。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">14</span><span class="repo-name">google/artemis</span><a class="repo-link" href="https://github.com/google/artemis">https://github.com/google/artemis</a></div><div class="repo-meta">Python ｜ ★ 18,867 ｜ ⑂ 2,144 ｜ 今日 +119</div><div class="repo-desc">用自然语言驱动真机测试</div><p class="repo-sum">Google 开源的 Android 自动化智能体，把自然语言指令转成可靠的手机端操作，可跨应用跑通端到端工作流，同时采集 Logcat 日志与截图。它优先使用元素索引定位，失败时回退到坐标与视觉定位以适配自定义界面；内置原生 MCP 服务，让 Antigravity、Claude Code、Codex、Windsurf 等直接调用真机或模拟器执行测试。执行采用观察与动作交替的响应式循环，官方称每步通常耗时 3 到 5 秒，并提供探索模式在动作前校验目标、把受阻动作交回调度方处理。在 Google Research 的 AndroidWorld 基准上任务完成率超过 99%，使用 Python 3.12+ 与 Apache-2.0 协议。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">15</span><span class="repo-name">Shubhamsaboo/awesome-llm-apps</span><a class="repo-link" href="https://github.com/Shubhamsaboo/awesome-llm-apps">https://github.com/Shubhamsaboo/awesome-llm-apps</a></div><div class="repo-meta">Python ｜ ★ 147,513 ｜ ⑂ 21,784 ｜ 今日 +131</div><div class="repo-desc">100+ 开源 AI 应用模板库</div><p class="repo-sum">收录 100 多个开源 AI 智能体、Agent 技能与 RAG 应用的模板合集，全部手工编写、端到端测试，并以 Apache-2.0 协议免费开放。内容分为 Agent Skills、编码智能体插件、独立应用与工具、入门智能体和进阶智能体几大类，涵盖语音理赔、欺诈调查、家装设计、旅行规划、数据分析等具体场景，兼容 Claude、Gemini、GPT、DeepSeek、Llama、Qwen 等模型。每个模板配有分步教程，多数示例可以用 npx skills add 或克隆后一条命令跑起来，适合作为学习和二次开发的起点。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">17</span><span class="repo-name">majidmanzarpour/threejs-game-skills</span><a class="repo-link" href="https://github.com/majidmanzarpour/threejs-game-skills">https://github.com/majidmanzarpour/threejs-game-skills</a></div><div class="repo-meta">Python ｜ ★ 3,602 ｜ ⑂ 368 ｜ 今日 +77</div><div class="repo-desc">Three.js 游戏开发技能包</div><p class="repo-sum">一套面向 Codex、Claude Code 与 Antigravity 的 Agent 技能包，目标是让智能体做出可玩且精致的 Three.js 浏览器游戏。十个技能由 threejs-game-director 统一调度，按需加载玩法系统、AAA 级画面与特效、UI、3D 与图像及音频生成、调试和发布验证等专项能力，并内置 Vite + TypeScript + Three.js 脚手架与可直接取用的 TypeScript 特效起步包。生成的游戏带有确定性测试钩子、种子随机数和 Playwright 模板，可做冒烟测试、视觉回归基线与机器人试玩，让智能体自行验收。核心流程不依赖付费 API，缺密钥时会退回程序化或本地素材并说明限制。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">19</span><span class="repo-name">Graphify-Labs/graphify</span><a class="repo-link" href="https://github.com/Graphify-Labs/graphify">https://github.com/Graphify-Labs/graphify</a></div><div class="repo-meta">Python ｜ ★ 159,300 ｜ ⑂ 15,347 ｜ 今日 +464</div><div class="repo-desc">把代码库变成知识图谱</div><p class="repo-sum">把代码库连同文档、SQL schema、配置和 PDF 转成可查询知识图谱的工具，在 Claude Code、Cursor、Codex、Gemini CLI 等 20 多种助手里以 /graphify 技能调用，用查询图谱代替逐文件 grep。代码部分通过 tree-sitter 做本地确定性 AST 解析，不调用 LLM，文档与多媒体才走语义分析；图中每条边都标注为直接提取或推断得出，且不使用向量库和嵌入。运行后输出可交互的 graph.html、汇总要点与建议问题的 GRAPH_REPORT.md，以及可反复查询的 graph.json，为人和智能体提供跨会话共享的代码上下文。需要 Python 3.11 至 3.14，采用 Apache-2.0 协议。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
