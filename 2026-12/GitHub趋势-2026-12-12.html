@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-12</div>
+    <div class="sub">AI 智能体工具链霸榜，技能生态与推理基建同热</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">AI 智能体工具链霸榜，技能生态与推理基建同热</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>技能生态成主线：多个 Agent Skills 清单与技能库同时上榜</li><li>Python 占七席，语音、视频、推理与爬虫类 AI 应用集中出现</li><li>智能体编排强调持久化执行与人类在环，LangGraph 受关注</li><li>老牌工具 Black 与 macOS 开源应用清单回归，工程基建需求稳定</li></ul>
+<p class="overview">今天榜单几乎被 AI 工具链占据：从推理网关、视频剪辑代理、视频修复到技能库，主题围绕让智能体真正干活。语言上 Python 占七席、JavaScript 占三席，前者偏模型与后端能力，后者偏技能清单与桌面应用。值得注意的是，Agent Skills 已形成独立生态，多个项目在教代理按工程规范工作，而不只是提供模型能力。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">22</span><span class="repo-name">usemoss/moss</span><a class="repo-link" href="https://github.com/usemoss/moss">https://github.com/usemoss/moss</a></div><div class="repo-meta">Python ｜ ★ 4,665 ｜ ⑂ 1,815 ｜ 今日 +547</div><div class="repo-desc">带检索的低延迟 LLM 推理网关</div><p class="repo-sum">Moss 是面向实时与长时运行智能体的推理服务，内置检索能力：在请求中指定索引后，网关会先搜索自有数据再让模型作答。它提供 Python、TypeScript、Elixir、Swift SDK 以及兼容 OpenAI 的 API，现有客户端只需替换地址与密钥即可迁移。适用于语音代理、网页任务等对首字延迟敏感的场景，README 称其 fastlane-1 模型在 CALLM 对话基准中排名第一。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">23</span><span class="repo-name">browser-use/video-use</span><a class="repo-link" href="https://github.com/browser-use/video-use">https://github.com/browser-use/video-use</a></div><div class="repo-meta">Python ｜ ★ 32,256 ｜ ⑂ 3,734 ｜ 今日 +56</div><div class="repo-desc">用编码智能体自动剪视频</div><p class="repo-sum">video-use 让 Claude Code、Codex 等具备 shell 权限的编码智能体直接剪辑视频：把原始素材放进文件夹，用自然语言下达指令，就能得到 final.mp4。它能剪掉口头禅与停顿、自动调色、在切点加 30 毫秒音频淡入淡出、烧录字幕，并调用 HyperFrames、Remotion、Manim 或 PIL 生成动画叠加，渲染后还会自检切点。项目通过 ElevenLabs 词级转录与可视化时间线让模型“读”视频，依赖 ffmpeg，并把会话记忆写入 project.md。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">24</span><span class="repo-name">psf/black</span><a class="repo-link" href="https://github.com/psf/black">https://github.com/psf/black</a></div><div class="repo-meta">Python ｜ ★ 42,285 ｜ ⑂ 3,143 ｜ 今日 +12</div><div class="repo-desc">不妥协的 Python 代码格式化器</div><p class="repo-sum">Black 是 Python 软件基金会维护的代码格式化工具，以统一且确定性的风格整文件重排，让开发者不再为手工排版和代码审查中的格式问题消耗精力。它可通过 pip 安装，运行需要 Python 3.11 及以上，支持 Jupyter Notebook 扩展与独立可执行文件，默认还会校验格式化前后 AST 等价。适合团队在本地与 CI 中统一代码风格。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">25</span><span class="repo-name">D4Vinci/Scrapling</span><a class="repo-link" href="https://github.com/D4Vinci/Scrapling">https://github.com/D4Vinci/Scrapling</a></div><div class="repo-meta">Python ｜ ★ 109,118 ｜ ⑂ 11,495 ｜ 今日 +166</div><div class="repo-desc">从单请求到大规模爬取的框架</div><p class="repo-sum">Scrapling 是 Python 网页抓取框架，覆盖快速 HTTP 请求、隐身浏览器、JavaScript 渲染、Cloudflare Turnstile 处理与持久会话等抓取方式。解析侧支持 CSS、XPath、文本与正则选择、自适应元素追踪和 Markdown 输出；爬取侧提供并发 spider、代理轮换、重试、AutoThrottle、暂停恢复以及 JSON、JSONL、CSV、XML 导出。项目还附带 MCP server、Agent Skill 与 CLI，方便 AI 代理或终端直接抓取数据。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">26</span><span class="repo-name">Kruk2/jasna</span><a class="repo-link" href="https://github.com/Kruk2/jasna">https://github.com/Kruk2/jasna</a></div><div class="repo-meta">Python ｜ ★ 6,359 ｜ ⑂ 569 ｜ 今日 +72</div><div class="repo-desc">GPU 视频马赛克修复与超分</div><p class="repo-sum">Jasna 是在本地 GPU 上运行的视频与图像修复工具，主要处理画面中的马赛克区域，并且只改动这些区域。它提供图形界面与命令行，可选快速免费的 BasicVSR++ 或更精细的 LTX 模型，支持分段处理、暂停续跑、二次锐化、整片放大到 1080p 或 4K、补帧、VR180 与批量队列。运行需要较新的 NVIDIA 或 AMD 显卡，也可租用云端 GPU；README 说明支持者模型的正版许可证仅通过 Ko-fi、Unifans 与闲鱼获取。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">27</span><span class="repo-name">langchain-ai/langgraph</span><a class="repo-link" href="https://github.com/langchain-ai/langgraph">https://github.com/langchain-ai/langgraph</a></div><div class="repo-meta">Python ｜ ★ 46,218 ｜ ⑂ 8,029 ｜ 今日 +81</div><div class="repo-desc">构建有状态智能体的编排框架</div><p class="repo-sum">LangGraph 是 LangChain 推出的底层编排框架，用于构建、管理和部署长时间运行的有状态智能体。核心能力包括持久化执行与故障后从断点续跑、人类在环审查并修改状态、短期与长期记忆，以及借助 LangSmith 做执行追踪、调试和生产部署。它可独立使用，也提供 JS/TS 版本 LangGraph.js，并与 LangChain、Deep Agents 和 LangSmith 生态配合。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">28</span><span class="repo-name">ComposioHQ/awesome-claude-skills</span><a class="repo-link" href="https://github.com/ComposioHQ/awesome-claude-skills">https://github.com/ComposioHQ/awesome-claude-skills</a></div><div class="repo-meta">Python ｜ ★ 81,500 ｜ ⑂ 10,250 ｜ 今日 +84</div><div class="repo-desc">千余个 Claude 技能与插件清单</div><p class="repo-sum">这是一个精选的 Claude Skills 与插件合集，收录 1000 多个面向实际场景的技能，覆盖文档处理、开发工具、数据分析、营销、写作、创意媒体、生产力与安全等类别。README 解释 Skill 是以 SKILL.md 为核心的可复用指令包，采用渐进加载，已被 Claude Code、Codex、Cursor、Gemini CLI 等代理支持。项目还提供 connect-apps 插件与 Composio MCP Gateway，让 Claude 能对 1000 多个应用执行发邮件、建 issue、发 Slack 等真实操作。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">29</span><span class="repo-name">serhii-londar/open-source-mac-os-apps</span><a class="repo-link" href="https://github.com/serhii-londar/open-source-mac-os-apps">https://github.com/serhii-londar/open-source-mac-os-apps</a></div><div class="repo-meta">JavaScript ｜ ★ 52,262 ｜ ⑂ 3,709 ｜ 今日 +350</div><div class="repo-desc">macOS 开源应用大全</div><p class="repo-sum">这是一个持续维护的 macOS 开源应用清单，按 AI、音频、备份、浏览器、开发、编辑器、图形、生产力、安全、窗口管理等 50 多个类别整理原生与跨平台应用。README 统计收录 1418 款应用，语言以 Swift 居多，其后是 TypeScript、Rust、JavaScript 与 Objective-C。适合想寻找免费开源替代品或参与开源贡献的 macOS 用户，也可通过 Telegram 频道跟进新应用。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">30</span><span class="repo-name">OpenWhispr/openwhispr</span><a class="repo-link" href="https://github.com/OpenWhispr/openwhispr">https://github.com/OpenWhispr/openwhispr</a></div><div class="repo-meta">JavaScript ｜ ★ 13,149 ｜ ⑂ 1,753 ｜ 今日 +86</div><div class="repo-desc">隐私优先的跨平台语音听写</div><p class="repo-sum">OpenWhispr 是跨 macOS、Windows、Linux 的开源语音转文字与会议记录应用，定位为 WisprFlow、Granola 的免费替代。按下热键说话即可把文字输入任意应用，并支持听写翻译、语音指令、会议自动识别与本地说话人分离、笔记与团队共享、音视频文件转写。用户可选择本地模型让音频不离开设备，也可使用云端模型，项目宣称无遥测与数据收集，并提供公开 API 与 MCP 服务。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">31</span><span class="repo-name">addyosmani/agent-skills</span><a class="repo-link" href="https://github.com/addyosmani/agent-skills">https://github.com/addyosmani/agent-skills</a></div><div class="repo-meta">JavaScript ｜ ★ 124,279 ｜ ⑂ 12,934 ｜ 今日 +250</div><div class="repo-desc">给编码智能体的生产级工程技能</div><p class="repo-sum">该项目把资深工程师的工作流、质量门禁与最佳实践打包成 AI 编码代理可复用的技能，覆盖需求定义、规划、实现、测试、评审到发布的完整生命周期。它提供 /spec、/plan、/build、/test、/review、/ship 等 10 个斜杠命令，技能会按当前任务自动激活，/build auto 还能在批准计划后逐项实现且保持测试驱动。项目包含 26 个技能，可通过 skills CLI 安装到 Claude Code、Cursor、Codex、Copilot 等 70 多个代理。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
