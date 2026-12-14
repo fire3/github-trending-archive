@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-14</div>
+    <div class="sub">AI 视频与编码代理工具领跑，长文档 OCR 与 Rust 游戏客户端亮相</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">AI 视频与编码代理工具领跑，长文档 OCR 与 Rust 游戏客户端亮相</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>编码代理工具链热度高：上下文压缩、多模型路由与技能目录同榜</li><li>AI 视频与语音方向吸睛：HTML 渲染视频、600 多种语言语音克隆</li><li>Rust 重写 Minecraft 与百度无限长度 OCR 等硬核项目上榜</li><li>语言分布以 Python 为主，TypeScript、Rust、C++、C 各占一席</li><li>qBittorrent、scrcpy 与 OpenAI Cookbook 等老牌项目持续获关注</li></ul>
+<p class="overview">今日榜单以 AI 工具与基础设施为主线，既有面向编码代理的上下文压缩、多模型路由和技能目录，也有 AI 视频编辑、语音克隆与超长文档 OCR 等应用层项目。语言分布上 Python 占据四席，其余由 TypeScript、JavaScript、Rust、C++、C 和 Jupyter Notebook 各占一项。值得注意的方向是代理工具开始强调本地运行、成本控制与多模型兼容，同时 Rust 重写游戏客户端和国产 OCR 模型也获得了可观关注。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">1</span><span class="repo-name">heygen-com/hyperframes</span><a class="repo-link" href="https://github.com/heygen-com/hyperframes">https://github.com/heygen-com/hyperframes</a></div><div class="repo-meta">TypeScript ｜ ★ 102,496 ｜ ⑂ 9,719 ｜ 今日 +2,731</div><div class="repo-desc">开源 AI 视频编辑与渲染框架</div><p class="repo-sum">HyperFrames 是 HeyGen 开源（Apache 2.0）的 AI 视频编辑器与渲染框架，用 HTML、CSS、JavaScript 与可寻址动画确定性地生成 MP4，无需 React。用户可自带素材或用自然语言描述来创作和重剪视频，并能通过 Claude Code、Codex、Cursor 等编码代理逐帧修改标题、剪辑与字幕。它提供 CLI、浏览器 Studio 与桌面应用，基于 TypeScript 实现，要求 Node.js 22.19 及以上版本。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">2</span><span class="repo-name">mksglu/context-mode</span><a class="repo-link" href="https://github.com/mksglu/context-mode">https://github.com/mksglu/context-mode</a></div><div class="repo-meta">JavaScript ｜ ★ 39,829 ｜ ⑂ 2,825 ｜ 今日 +1,059</div><div class="repo-desc">减少编码代理上下文占用的本地插件</div><p class="repo-sum">Context Mode 是面向 Claude Code、Codex、Pi、OpenCode、Gemini CLI 等十余种编码代理的本地插件，把工具输出放入本地沙箱与 SQLite FTS5 索引，只向代理返回所需片段，大幅压缩上下文体积。它支持 Code Mode 脚本化处理数据，索引保存在本机 ~/.context-mode 目录，零遥测且安装后可离线使用。插件本身免费，另有独立的托管 Gateway 服务用于跨会话召回与记忆。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">4</span><span class="repo-name">horizon-rust/horizon</span><a class="repo-link" href="https://github.com/horizon-rust/horizon">https://github.com/horizon-rust/horizon</a></div><div class="repo-meta">Rust ｜ ★ 12,224 ｜ ⑂ 2,412 ｜ 今日 +87</div><div class="repo-desc">用 Rust 重写 Minecraft</div><p class="repo-sum">Horizon 是用 Rust 从零重写的 Minecraft 26.3 客户端，可直接打开现有存档，并在原版和 Horizon 服务器上游玩，也支持局域网联机与邀请码共享世界。它包含原版生存、创造与硬核模式，覆盖地形、生物、村民与红石，并提供自有模组系统、光影包、HDR、手柄支持及最远 1024 区块视距。项目还提供专用服务器软件，用户需自备 Minecraft Java 版并先安装 26.3 版本。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">5</span><span class="repo-name">openai/skills</span><a class="repo-link" href="https://github.com/openai/skills">https://github.com/openai/skills</a></div><div class="repo-meta">Python ｜ ★ 29,623 ｜ ⑂ 2,116 ｜ 今日 +99</div><div class="repo-desc">Codex 技能目录与安装器</div><p class="repo-sum">这是 OpenAI 为 Codex 维护的 Agent Skills 技能目录，技能由指令、脚本和资源组成，可被 AI 代理发现并用于可重复地完成特定任务。仓库按系统、精选与实验分类组织技能，系统技能随新版 Codex 自动安装，其余可通过 Codex 内的 skill-installer 按名称或 GitHub 目录地址安装。该仓库已标记为弃用，官方建议改用 OpenAI Plugins 仓库获取最新的技能与插件示例。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">6</span><span class="repo-name">Alishahryar1/free-claude-code</span><a class="repo-link" href="https://github.com/Alishahryar1/free-claude-code">https://github.com/Alishahryar1/free-claude-code</a></div><div class="repo-meta">Python ｜ ★ 79,591 ｜ ⑂ 12,345 ｜ 今日 +500</div><div class="repo-desc">聚合多模型与免费额度的编码代理路由</div><p class="repo-sum">Free Claude Code 是一个开源工具，可把 Claude Code、Codex、Pi、OpenCode、Cline、Hermes 等 12 种编码代理路由到 60 余家受支持提供商的模型，并宣称每月可提供超过 13 亿免费 token。它兼容 Anthropic Messages、OpenAI Chat Completions、OpenAI Responses 与 Gemini 四类 API，保留原生流式输出、工具调用与交错思考，并提供自动重试、限流、并发控制以及模型和密钥故障切换。用户可在终端、桌面应用、IDE、手机（Discord 与 Telegram 语音）和浏览器中使用，还可借助 RTK 与 Headroom 降低 token 消耗。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">11</span><span class="repo-name">qbittorrent/qBittorrent</span><a class="repo-link" href="https://github.com/qbittorrent/qBittorrent">https://github.com/qbittorrent/qBittorrent</a></div><div class="repo-meta">C++ ｜ ★ 42,465 ｜ ⑂ 5,078 ｜ 今日 +40</div><div class="repo-desc">基于 Qt 的开源 BT 客户端</div><p class="repo-sum">qBittorrent 是用 C++ 与 Qt 编写、基于 libtorrent 的开源 BitTorrent 客户端，目标是成为其他同类客户端的优质替代品。它强调快速稳定，支持 Unicode 并提供丰富功能，同时借助 DB-IP 的 IP to Country Lite 数据库解析对端所在国家。项目从 v3.3.4 起对源码包与二进制文件进行 PGP 签名。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">12</span><span class="repo-name">openai/openai-cookbook</span><a class="repo-link" href="https://github.com/openai/openai-cookbook">https://github.com/openai/openai-cookbook</a></div><div class="repo-meta">Jupyter Notebook ｜ ★ 77,914 ｜ ⑂ 13,141 ｜ 今日 +70</div><div class="repo-desc">OpenAI API 官方示例代码与指南</div><p class="repo-sum">OpenAI Cookbook 是 OpenAI 官方维护的示例代码与指南合集，演示如何使用 OpenAI API 完成常见任务。示例大多以 Jupyter Notebook 和 Python 编写，但相关概念也可应用于其他语言；运行前需要 OpenAI 账号与 API key，并通过环境变量或 .env 文件配置 OPENAI_API_KEY。内容可在 cookbook.openai.com 浏览，项目采用 MIT 许可证。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">13</span><span class="repo-name">Genymobile/scrcpy</span><a class="repo-link" href="https://github.com/Genymobile/scrcpy">https://github.com/Genymobile/scrcpy</a></div><div class="repo-meta">C ｜ ★ 157,430 ｜ ⑂ 14,417 ｜ 今日 +165</div><div class="repo-desc">把安卓设备投屏到电脑并键鼠控制</div><p class="repo-sum">scrcpy 是一款开源工具，可通过 USB 或 TCP/IP 将 Android 设备的画面与音频镜像到 Linux、Windows 或 macOS 电脑，并用电脑的键盘鼠标进行控制，无需 root 或在设备上安装应用。它主打轻量、高帧率、高画质与低延迟，支持音频转发、录屏、虚拟显示器、双向复制粘贴、摄像头镜像、游戏手柄，以及模拟物理键鼠的 HID 和 OTG 模式。设备需至少为 Android 5.0 并开启 USB 调试，音频转发要求 Android 11 及以上。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">15</span><span class="repo-name">k2-fsa/OmniVoice</span><a class="repo-link" href="https://github.com/k2-fsa/OmniVoice">https://github.com/k2-fsa/OmniVoice</a></div><div class="repo-meta">Python ｜ ★ 18,381 ｜ ⑂ 2,703 ｜ 今日 +229</div><div class="repo-desc">600+ 语言的零样本语音克隆 TTS</div><p class="repo-sum">OmniVoice 是支持 600 多种语言的零样本文本转语音模型，采用扩散语言模型风格的新架构，兼顾高质量语音与较快的推理速度。它支持语音克隆与语音设计，可通过性别、年龄、音高、方言口音、耳语等属性控制声音，并支持笑声等非语言符号以及用拼音或音素纠正发音。项目提供 pip 与 uv 安装方式、Python API、命令行工具和本地 Web 演示，官方称其推理 RTF 最低可达 0.025。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">17</span><span class="repo-name">baidu/Unlimited-OCR</span><a class="repo-link" href="https://github.com/baidu/Unlimited-OCR">https://github.com/baidu/Unlimited-OCR</a></div><div class="repo-meta">Python ｜ ★ 33,582 ｜ ⑂ 3,648 ｜ 今日 +54</div><div class="repo-desc">面向超长文档的无限长度 OCR 模型</div><p class="repo-sum">Unlimited-OCR 是百度推出的 OCR 模型系列，主打一次性解析超长文档，最新的 Unlimited OCR 2 通过稀疏参考滑动窗口注意力（SR-SWA）把文本与视觉的注意力交互压缩到固定规模的参考集合，使单步解码延迟与显存占用几乎不随文档长度增长。官方称其在 MPDocBench 与百页级 MarathonDocBench 等基准上取得领先，并支持 Transformers 与 SGLang 两种推理方式。项目已在 Hugging Face、ModelScope 等平台开放模型，并上线百度智能云与在线 Demo。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
