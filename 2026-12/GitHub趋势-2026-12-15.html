@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-15</div>
+    <div class="sub">AI 编程技能插件与本地语音工具领跑今日榜单</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">AI 编程技能插件与本地语音工具领跑今日榜单</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>AI 编程代理技能与插件生态集中上榜，共占五个席位</li><li>从方法论到技能包，编码代理正走向可组合的工程化</li><li>安全领域出现自主红队与 AI 安全运营中心两类项目</li><li>本地化音频与语音生成持续升温，强调离线与隐私</li><li>Rust 编写的原生桌面客户端展示高性能替代思路</li></ul>
+<p class="overview">今天榜单最突出的主线是 AI 编程代理生态：Superpowers、mattpocock/skills、OpenAI Plugins、Claude 官方插件库与 Serena 分别从方法论、技能包、插件市场与语义检索切入，反映开发者正把代理能力沉淀为可复用模块。安全方向同样活跃，Decepticon 与 AiSOC 分别面向自主红队和安全运营。语言分布以 Python 为主，Shell、JavaScript 与 Rust 各有代表；音频分离与本地语音工作室则延续了离线 AI 工具的热度。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">1</span><span class="repo-name">BitterSecurity/Decepticon</span><a class="repo-link" href="https://github.com/BitterSecurity/Decepticon">https://github.com/BitterSecurity/Decepticon</a></div><div class="repo-meta">Python ｜ ★ 14,528 ｜ ⑂ 2,636 ｜ 今日 +1,689</div><div class="repo-desc">自主红队攻击代理</div><p class="repo-sum">Decepticon 是一个面向红队场景的自主黑客代理，覆盖侦察、利用、提权、横向移动与 C2 等真实攻击链，而不是只跑扫描器生成报告。它要求操作者先批准目标与行动范围，提供计划模式与红蓝双模式，并通过 Docker Compose 启动包含 LiteLLM、PostgreSQL、Neo4j、LangGraph 与沙箱的本地栈；也可作为 MCP 服务接入 Claude Code、Codex，或通过 pip 安装 SDK 作为库使用。项目以 Python 为主，README 提到正在向 Rust 迁移并开发跨平台桌面应用，适合安全团队与红队研究人员。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">6</span><span class="repo-name">obra/superpowers</span><a class="repo-link" href="https://github.com/obra/superpowers">https://github.com/obra/superpowers</a></div><div class="repo-meta">Shell ｜ ★ 338,097 ｜ ⑂ 30,189 ｜ 今日 +589</div><div class="repo-desc">编码代理技能方法论框架</div><p class="repo-sum">Superpowers 是一套面向编码代理的软件开发方法论与可组合技能框架，让代理在动手写代码前先澄清需求、拆分设计、制定实现计划，再以子代理驱动开发的方式逐项执行与审查。它强调红绿 TDD、YAGNI 与 DRY，技能会自动触发，可与 Claude Code、Codex、Cursor、Gemini CLI、GitHub Copilot CLI、OpenCode、Pi 等多类代理工具集成。仓库以 Shell 脚本与技能说明为主，适合希望把工程流程固化到 AI 编程助手中的开发者与团队。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">9</span><span class="repo-name">mattpocock/skills</span><a class="repo-link" href="https://github.com/mattpocock/skills">https://github.com/mattpocock/skills</a></div><div class="repo-meta">Shell ｜ ★ 347,661 ｜ ⑂ 29,538 ｜ 今日 +904</div><div class="repo-desc">真实工程向可组合技能集</div><p class="repo-sum">mattpocock/skills 是 Matt Pocock 从个人 .agents 目录整理出的日常工程技能集，主打小而易改、可组合，并强调不依赖特定模型。它针对代理常见的需求偏离、输出啰嗦与代码不可用等问题，提供 /grill-me、/grill-with-docs、/tdd 等技能，通过追问对齐需求、建立项目共享语言并推动红绿重构循环。安装方式覆盖 Claude Code、Codex、GitHub Copilot、Gemini CLI 及通用 npx skills 命令，适合追求真实工程流程的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">10</span><span class="repo-name">danieldaeschle/rusty-teams</span><a class="repo-link" href="https://github.com/danieldaeschle/rusty-teams">https://github.com/danieldaeschle/rusty-teams</a></div><div class="repo-meta">Rust ｜ ★ 1,383 ｜ ⑂ 170 ｜ 今日 +616</div><div class="repo-desc">Rust 原生 Teams 客户端</div><p class="repo-sum">Rusty Teams 是一个用 Rust 编写的原生 Microsoft Teams 桌面客户端，支持 Windows、Linux 与 macOS，安装使用无需应用注册或管理员同意。它借助 Teams 网页版接口与本地 SQLite 缓存，提供聊天、频道、消息编辑与表情、音视频通话、屏幕共享、会议控制、Outlook 与 Google 日历，以及离线全文搜索等功能。应用还内置可选的本地 MCP 服务，让 AI 代理在授权范围内读取聊天并提出回复，但发送仍由用户确认；适合需要轻量原生 Teams 客户端并关注代理集成的用户，项目为非官方实现。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">11</span><span class="repo-name">openai/plugins</span><a class="repo-link" href="https://github.com/openai/plugins">https://github.com/openai/plugins</a></div><div class="repo-meta">JavaScript ｜ ★ 8,853 ｜ ⑂ 1,169 ｜ 今日 +62</div><div class="repo-desc">Codex 官方插件示例集</div><p class="repo-sum">openai/plugins 是 OpenAI 维护的 Codex 插件示例集合，展示如何用标准目录结构组织插件并接入技能、MCP 服务、代理、命令与钩子等扩展面。每个插件位于 plugins 目录下，需要 .codex-plugin/plugin.json 清单，并可通过仓库内的 marketplace 配置发现和安装。示例涵盖 Figma、Notion、iOS 与 macOS 应用开发、Web 应用、Expo 与 React Native、Netlify、Remotion 与 Google Slides 等场景。项目以 JavaScript 配置为主，面向希望为 Codex 构建或参考插件的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">13</span><span class="repo-name">Anjok07/ultimatevocalremovergui</span><a class="repo-link" href="https://github.com/Anjok07/ultimatevocalremovergui">https://github.com/Anjok07/ultimatevocalremovergui</a></div><div class="repo-meta">Python ｜ ★ 27,947 ｜ ⑂ 2,160 ｜ 今日 +137</div><div class="repo-desc">本地深度神经网络人声分离</div><p class="repo-sum">Ultimate Vocal Remover 是一个基于深度神经网络的本地音轨分离工具，可将歌曲拆分为人声、伴奏、鼓与贝斯等声部，全部计算在用户电脑上完成，免费且开源。新版本重写了界面，加入集中的模型下载中心、结果试听与混音窗口、带权重的多模型集成，以及 BS-Roformer、Mel-Band Roformer、SCNet、Bandit、Apollo、MDX-Net、VR、Demucs 等多种网络架构。它面向 Windows 用户并提供按显卡区分的安装包，也提供命令行工具用于脚本化批量处理；代码采用 MIT 许可，第三方模型与组件各自保留协议。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">15</span><span class="repo-name">debpalash/VoiceStudio</span><a class="repo-link" href="https://github.com/debpalash/VoiceStudio">https://github.com/debpalash/VoiceStudio</a></div><div class="repo-meta">Python ｜ ★ 128,209 ｜ ⑂ 14,424 ｜ 今日 +826</div><div class="repo-desc">全本地开源 AI 语音工作室</div><p class="repo-sum">VoiceStudio 是一个开源、完全本地运行的 AI 语音工作室，定位为 ElevenLabs 的替代方案，提供声音克隆、文字描述生成音色、视频配音、听写、转录与有声书制作等能力，并覆盖大量语言。用户可以选择并下载所需的本地语音模型，在笔记本、台式机、服务器或移动设备上运行，强调离线与数据留在本机。项目以 Python 为主，采用 AGPL-3.0 许可，README 提供多语言文档与桌面端界面截图，适合内容创作者、配音人员与重视隐私的语音应用开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">19</span><span class="repo-name">anthropics/claude-plugins-official</span><a class="repo-link" href="https://github.com/anthropics/claude-plugins-official">https://github.com/anthropics/claude-plugins-official</a></div><div class="repo-meta">Python ｜ ★ 49,914 ｜ ⑂ 5,307 ｜ 今日 +76</div><div class="repo-desc">Claude 官方插件目录</div><p class="repo-sum">anthropics/claude-plugins-official 是 Anthropic 维护的 Claude Code 插件目录与官方插件仓库，托管 Anthropic 自研插件，并提供 claude-plugins-official 市场供用户通过 /plugin 命令浏览和安装。仓库说明了插件标准结构，包括 plugin.json 元数据、可选的 MCP 配置、命令、代理与技能目录，也记录了插件名称不可变、通过 renames 映射迁移旧名称以及以技能包形式声明插件等规则。第三方插件现已统一转到 claude.ai/directory/manage 提交，仓库中的 marketplace 将逐步缩减为 Anthropic 自身插件；项目以 Python 脚本进行校验，面向插件开发者与 Claude Code 用户。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">21</span><span class="repo-name">beenuar/AiSOC</span><a class="repo-link" href="https://github.com/beenuar/AiSOC">https://github.com/beenuar/AiSOC</a></div><div class="repo-meta">Python ｜ ★ 8,975 ｜ ⑂ 990 ｜ 今日 +175</div><div class="repo-desc">可审计的开源 AI 安全运营中心</div><p class="repo-sum">AiSOC 是一个开源、可自托管的安全运营中心，负责接入并规范化安全遥测、运行检测规则、将告警聚合为事件，再用 AI 代理进行调查并向人工提出处置建议。它强调可审计性，代理的每次提示词与工具调用都会被记录，形成可回放的决策账本，并支持 MITRE ATT&amp;CK 调查与攻击图谱。系统可通过 Docker Compose 部署，内置本地模型与威胁情报更新，无需外部 API 密钥即可运行，同时提供面向 Claude、Cursor 与 Continue 的 MCP 服务。项目采用 AGPL-3.0 许可，以 Python 为主，适合安全运营团队与希望自建 AI 辅助 SOC 的组织。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">22</span><span class="repo-name">oraios/serena</span><a class="repo-link" href="https://github.com/oraios/serena">https://github.com/oraios/serena</a></div><div class="repo-meta">Python ｜ ★ 32,256 ｜ ⑂ 2,232 ｜ 今日 +40</div><div class="repo-desc">代理的语义代码检索 MCP 工具包</div><p class="repo-sum">Serena 是一个面向编码代理的 MCP 工具包，提供符号级别的语义代码检索、编辑、重构与调试能力，让代理像使用 IDE 一样理解代码结构，而不必依赖行号或原始文本搜索。它默认通过 Language Server Protocol 接入多种编程语言的服务器，也可选用付费的 JetBrains 插件作为后端，并提供记忆系统与多层配置以支持长期代理工作流。Serena 可连接到 Claude Code、Codex、Cursor、Gemini CLI、JetBrains IDE 等支持 MCP 的客户端，以 Python 实现并采用 GPL-3.0-or-later 许可，适合在大型复杂代码库中提升代理效率的开发者。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
