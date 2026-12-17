@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>GitHub Trending 日报</title>
+<style>
+  :root{
+    --accent:#1f6feb; --ink:#111827; --body:#374151; --muted:#6b7280;
+    --line:#e7e5e4; --bg:#f7f6f4; --card:#ffffff; --thead:#f6f4f1; --chip:#f1f5f9;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --ink:#f1f5f9; --body:#cbd5e1; --muted:#94a3b8;
+      --line:#2b3441; --bg:#0e131a; --card:#151c26; --thead:#1c2531; --chip:#1c2531; }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; scroll-behavior:smooth}
+  body{margin:0; background:var(--bg); color:var(--body);
+    font:16px/1.8 -apple-system,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Droid Sans Fallback",system-ui,sans-serif;
+    -webkit-font-smoothing:antialiased; padding-bottom:40px}
+  .wrap{max-width:1040px; margin:0 auto; padding:0 16px}
+
+  .hero{background:var(--accent); color:#fff; padding:30px 0 24px; border-radius:0 0 18px 18px}
+  .hero .wrap{padding:0 20px}
+  .kick{font-size:12px; letter-spacing:.22em; text-transform:uppercase; opacity:.85}
+  .hero h1{margin:.2em 0 .12em; font-size:clamp(24px,4.8vw,36px); line-height:1.25}
+  .hero .date{font-size:13.5px; opacity:.92}
+  .hero .sub{font-size:14px; opacity:.9; margin-top:4px}
+  .stats{display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:13px}
+  .stats span{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.24);
+    border-radius:999px; padding:3px 11px}
+
+  h2{font-size:19px; color:var(--accent); margin:30px 0 10px; padding-left:11px;
+    border-left:5px solid var(--accent); line-height:1.4}
+  h3{font-size:15.5px; color:var(--ink); margin:16px 0 6px}
+  p{margin:.55em 0}
+  a{color:var(--accent)}
+
+  .tw{overflow-x:auto; -webkit-overflow-scrolling:touch; margin:8px 0 10px;
+    border:1px solid var(--line); border-radius:10px}
+  .tw table{margin:0; border:0}
+  table{border-collapse:collapse; width:100%; font-size:15px; background:var(--card)}
+  th,td{border-bottom:1px solid var(--line); padding:8px 11px; text-align:left}
+  th{background:var(--thead); color:var(--ink); font-weight:700; font-size:13.5px}
+  tr:last-child td{border-bottom:0}
+
+  footer{margin-top:26px; padding-top:14px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted); line-height:1.8}
+  .foot{margin:0}
+
+  @media (min-width:900px){ h2{margin-top:34px} }
+  @media print{
+    body{background:#fff; padding:0; font-size:10.5pt}
+    .hero{background:#fff; color:#000; border-radius:0; border-bottom:2px solid var(--accent); padding:0 0 8px}
+    .stats span{border:1px solid #999}
+    .tw{overflow:visible}
+    h2{break-after:avoid}
+  }
+  
+  .headline{font-size:19px;line-height:1.6;font-weight:700;color:var(--ink);
+    background:rgba(88,166,255,.10);border-left:4px solid var(--accent);border-radius:8px;
+    padding:12px 14px;margin:6px 0}
+  ul.highlights{margin:.2em 0 .8em;padding-left:1.15em}
+  ul.highlights li{margin:.35em 0}
+  .overview{background:var(--card);border:1px solid var(--line);border-radius:10px;
+    padding:12px 14px;color:var(--body);margin:10px 0 16px}
+  .repo{background:var(--card);border:1px solid var(--line);border-radius:12px;
+    padding:14px 16px;margin:12px 0;box-shadow:0 2px 8px rgba(15,23,42,.04)}
+  .repo-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+  .repo-name{font-size:17px;font-weight:700;color:var(--ink);line-height:1.45;word-break:break-all}
+  .repo-rank{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+    border-radius:50%;background:var(--accent);color:#fff;font-size:12.5px;flex:none}
+  .repo-meta{font-size:13px;color:var(--muted);margin:5px 0 2px}
+  .repo-link{display:block;font-size:12.5px;color:var(--muted);margin:2px 0 8px;
+    word-break:break-all;text-decoration:none}
+  .repo-desc,.repo-sum{font-size:16px;line-height:1.85;color:var(--body);margin:.3em 0}
+  .badge-warn,.badge-repeat{font-size:11.5px;border:1px solid var(--line);border-radius:999px;
+    padding:0 8px;color:var(--muted);font-weight:400}
+  .foot{margin-top:24px;border-top:1px solid var(--line);padding-top:12px;
+    font-size:12.5px;color:var(--muted);line-height:1.8}
+  .na{color:#b6bcc5}
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kick">GITHUB TRENDING · DAILY BRIEF</div>
+    <h1>GitHub Trending 日报</h1>
+    <div class="date">2026-12-17</div>
+    <div class="sub">AI 编程代理生态霸榜，Python 项目占据六席</div>
+    <div class="stats"><span>10 个项目</span><span>中文简介</span><span>README 摘要</span></div>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="hdr">
+
+
+
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">一句话概括</div>
+<div class="headline">AI 编程代理生态霸榜，Python 项目占据六席</div>
+<div class="overview-label" style="font-size:16.1pt;font-weight:bold;color:#586069;margin-bottom:3px;">趋势要点</div>
+<ul class="highlights"><li>AI 编程工具与技能插件集中上榜，Claude Code 生态成主角</li><li>Agent 工作流从提示词走向工程化：实践手册、跨工具插件、行业插件包</li><li>RAG 教学课程与本地推理硬件插件走热，AI 基础设施持续受关注</li><li>老牌工具 Trivy、Fiber、Wagtail 与自动驾驶 openpilot 稳居榜单</li><li>语言分布以 Python 六席领跑，Go 两席，HTML 与 C# 各一席</li></ul>
+<p class="overview">今天榜单几乎被 AI 编程与代理生态包揽：从 Claude Code 最佳实践、跨工具插件集合到 Anthropic 面向知识工作者的行业插件，都在探索如何让代理真正进入工程与办公流程。Python 以六席成为绝对主力，另有 Go 的 Web 框架与安全扫描器、C# 的新 IDE、Django 内容管理系统以及开源自动驾驶系统同台。整体看，代理能力正从个人技巧沉淀为可复用的插件、技能与验证流程，硬件与垂直场景仍在稳步推进。</p>
+
+<h2>上榜项目简介</h2>
+</div>
+<div class="repo"><div class="repo-head"><span class="repo-rank">4</span><span class="repo-name">shanraisshan/claude-code-best-practice</span><a class="repo-link" href="https://github.com/shanraisshan/claude-code-best-practice">https://github.com/shanraisshan/claude-code-best-practice</a></div><div class="repo-meta">HTML ｜ ★ 71,869 ｜ ⑂ 7,064 ｜ 今日 +753</div><div class="repo-desc">Claude Code 实战最佳实践大全</div><p class="repo-sum">这是一个围绕 Claude Code 的实践指南仓库，主题是从随性的 vibe coding 走向工程化的 agentic engineering。内容按 Subagents、Commands、Skills、Hooks、MCP、Plugins、Settings、Memory 等概念分类，为每项能力提供最佳实践文档与对应的落地实现示例，并整理了工作流编排、提示词库、CLI 启动参数等参考。适合希望系统掌握 Claude Code 并搭建可复用代理工作流的开发者，主体以 HTML 和 Markdown 文档呈现。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">7</span><span class="repo-name">Zaneris/passenger</span><a class="repo-link" href="https://github.com/Zaneris/passenger">https://github.com/Zaneris/passenger</a></div><div class="repo-meta">C# ｜ ★ 2,032 ｜ ⑂ 145 ｜ 今日 +523</div><div class="repo-desc">开源跨平台 C# 与 .NET IDE</div><p class="repo-sum">Passenger 是一款面向 C# 与 .NET 的开源 IDE，基于 Avalonia 构建并支持 Windows、macOS 和 Linux，采用 MIT 许可。它内置支持回退调试的调试器、热重载、CPU 与内存性能分析、数据库管理窗口、Avalonia 与 WPF 的 XAML 实时预览、代码覆盖率与持续测试，还提供 MCP 服务器让 Claude Code、Codex、GitHub Copilot 等编码代理驱动构建、测试、调试与性能分析。项目基于 .NET 11 和 Roslyn，适合寻找免费跨平台 .NET 开发环境以及希望让代理直接操作 IDE 的开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">9</span><span class="repo-name">jamwithai/production-agentic-rag-course</span><a class="repo-link" href="https://github.com/jamwithai/production-agentic-rag-course">https://github.com/jamwithai/production-agentic-rag-course</a></div><div class="repo-meta">Python ｜ ★ 11,113 ｜ ⑂ 2,372 ｜ 今日 +173</div><div class="repo-desc">从零构建生产级 RAG 实战课</div><p class="repo-sum">这是一个以 arXiv 论文助手为载体、分周推进的 RAG 系统实战课程，强调先打好搜索基础再引入向量与智能体，而非直接跳到向量检索。课程从 Docker、FastAPI、PostgreSQL、OpenSearch 与 Airflow 的基础设施起步，依次覆盖数据采集与解析、BM25 关键词检索、分块与混合检索、本地 LLM 加流式回答、Langfuse 监控与 Redis 缓存，最后进阶到 LangGraph 智能体 RAG 与 Telegram 机器人。主要面向想系统学习生产级 RAG 工程实践的 Python 开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">10</span><span class="repo-name">vllm-project/vllm-ascend</span><a class="repo-link" href="https://github.com/vllm-project/vllm-ascend">https://github.com/vllm-project/vllm-ascend</a></div><div class="repo-meta">Python ｜ ★ 3,441 ｜ ⑂ 3,063 ｜ 今日 +6</div><div class="repo-desc">vLLM 的华为昇腾 NPU 硬件插件</div><p class="repo-sum">vllm-ascend 是社区维护的 vLLM 硬件插件，用于在华为昇腾 NPU 上无缝运行 vLLM 推理框架。它遵循 vLLM 社区的硬件可插拔原则，将昇腾后端的集成与主框架解耦，使 Transformer、混合专家、Embedding 与多模态等主流模型能够在昇腾硬件上运行，并配套支持矩阵、安装文档与社区博客。项目以 Python 编写，主要面向在 Atlas 系列等昇腾设备上部署大模型推理的工程师。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">11</span><span class="repo-name">aquasecurity/trivy</span><a class="repo-link" href="https://github.com/aquasecurity/trivy">https://github.com/aquasecurity/trivy</a></div><div class="repo-meta">Go ｜ ★ 40,652 ｜ ⑂ 1,076 ｜ 今日 +48</div><div class="repo-desc">全能开源安全漏洞与配置扫描器</div><p class="repo-sum">Trivy 是 Aqua Security 开源的综合安全扫描工具，用 Go 编写，可扫描容器镜像、文件系统、远程 Git 仓库、虚拟机镜像和 Kubernetes 集群。它能发现操作系统包与依赖漏洞、软件物料清单、已知 CVE、基础设施即代码的错误配置、敏感信息泄漏以及软件许可证问题，并支持主流语言与平台。工具提供命令行、Docker 镜像、GitHub Actions、Kubernetes Operator 和 VS Code 插件等多种集成方式，适合研发与安全团队在交付流程中做持续检查。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">12</span><span class="repo-name">gofiber/fiber</span><a class="repo-link" href="https://github.com/gofiber/fiber">https://github.com/gofiber/fiber</a></div><div class="repo-meta">Go ｜ ★ 40,829 ｜ ⑂ 2,244 ｜ 今日 +33</div><div class="repo-desc">Express 风格极速 Go 框架</div><p class="repo-sum">Fiber 是一个受 Express 启发、构建在 Fasthttp 之上的 Go Web 框架，以低内存占用和高性能为目标，并提供零内存分配的设计取向。它支持路由、静态文件服务、中间件、模板引擎、WebSocket、Socket.io、服务器推送事件与限流等常用能力，当前 v3 版本要求 Go 1.26 及以上，并提供 CLI 帮助从 v2 迁移。框架主打极简与类 Express 的开发体验，适合从 Node.js 转向 Go 以及需要高性能 HTTP 服务的后端开发者。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">14</span><span class="repo-name">wshobson/agents</span><a class="repo-link" href="https://github.com/wshobson/agents">https://github.com/wshobson/agents</a></div><div class="repo-meta">Python ｜ ★ 43,869 ｜ ⑂ 4,639 ｜ 今日 +221</div><div class="repo-desc">一次编写多工具通用的编程插件集</div><p class="repo-sum">该仓库收录了一套面向 AI 编程工具的插件、智能体、技能与命令集合，覆盖 Claude Code、Codex CLI、Cursor、OpenCode、Antigravity CLI、GitHub Copilot 和 Pi。贡献者只需以 Markdown 按 Claude Code 插件格式编写一次，适配器就会生成各工具所需格式并映射模型别名与工具权限，CI 负责校验和运行测试。目录包含 94 个插件、199 个智能体和 186 个技能，覆盖 Python、JavaScript、代码审查、测试、基础设施与安全等场景，并提供能力矩阵与评测工具。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">15</span><span class="repo-name">wagtail/wagtail</span><a class="repo-link" href="https://github.com/wagtail/wagtail">https://github.com/wagtail/wagtail</a></div><div class="repo-meta">Python ｜ ★ 20,784 ｜ ⑂ 4,771 ｜ 今日 +9</div><div class="repo-desc">Django 开源内容管理系统</div><p class="repo-sum">Wagtail 是构建在 Django 之上的开源内容管理系统，采用 BSD 许可，强调编辑者的使用体验，同时为设计者和开发者提供对前端结构与设计的精确控制。它具备面向作者的高效后台、可扩展至海量页面与众多编辑的架构、支持无头站点的 Content API、StreamField 灵活内容建模、集成 Elasticsearch 或 PostgreSQL 的搜索能力，以及多站点与多语言支持。项目以 Python 编写，兼容多个 Django 与 Python 版本，并有活跃社区与商业支持。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">16</span><span class="repo-name">anthropics/knowledge-work-plugins</span><a class="repo-link" href="https://github.com/anthropics/knowledge-work-plugins">https://github.com/anthropics/knowledge-work-plugins</a></div><div class="repo-meta">Python ｜ ★ 38,346 ｜ ⑂ 4,328 ｜ 今日 +196</div><div class="repo-desc">Anthropic 官方知识工作插件集</div><p class="repo-sum">这是 Anthropic 开源的插件仓库，主要面向知识工作者在 Claude Cowork 中使用，也兼容 Claude Code。每个插件围绕特定职能打包技能、连接器、斜杠命令和子代理，让 Claude 能按团队约定调用工具并完成专业工作。首批开源 11 个插件，覆盖效率、销售、客户支持、产品管理、市场营销、法务、财务、数据、企业搜索、生物研究以及插件管理等场景，并可通过自定义连接器、术语和工作流适配企业内部流程。</p></div><div class="repo"><div class="repo-head"><span class="repo-rank">18</span><span class="repo-name">commaai/openpilot</span><a class="repo-link" href="https://github.com/commaai/openpilot">https://github.com/commaai/openpilot</a></div><div class="repo-meta">Python ｜ ★ 64,903 ｜ ⑂ 11,553 ｜ 今日 +359</div><div class="repo-desc">面向机器人的开源驾驶辅助操作系统</div><p class="repo-sum">openpilot 是 comma 开源的机器人操作系统，目前用于升级 325 款以上受支持车型的驾驶辅助系统，采用 MIT 许可。用户需要兼容的 comma 硬件设备、支持的车辆与车辆线束，即可通过官方安装地址部署发布版或测试版分支，也可以在其他硬件上自行搭建。项目在安全上参考 ISO26262 指南，安全模型代码以 C 编写，并配套软件在环与硬件在环测试，适合对开源自动驾驶与驾驶辅助系统感兴趣的开发者和研究者。</p></div>
+
+<div class="foot">共 10 个上榜项目，取到 README 10 个。<br>
+本日报由 Ember 自动生成，简介由 AI 依据各项目 README 概括，仅供参考。</div>
+
+</main>
+</body>
+</html>
